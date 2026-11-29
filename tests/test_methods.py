@@ -32,8 +32,8 @@ def test_line_coefficients_match_equations_3a_to_3d():
 
 
 def test_dc_limits_are_sized_under_stressed_load_and_exported_at_nominal():
-    """Sec. VI-A raises the loads "to further stress the system" while sizing
-    the extra line capacity; the case itself keeps the demand it carries."""
+    """The extra line capacity is sized under stressed load; the case itself
+    keeps the demand it carries."""
     data = two_bus(load=50., rating=50.5)
     assert pn.solve_feasibility(data)['branch'][0, 5] == pytest.approx(50.5)
     result = pn.solve_feasibility(data, load_stress=1.05)
@@ -56,11 +56,7 @@ def test_dc_stress_cannot_lower_the_load():
 
 
 def test_ac_relaxation_installs_no_shunt_it_does_not_need():
-    """Section VI-B states the aim as the fewest individual shunt devices.
-
-    The reactive source stands in for B_i^sh, so a case the generators can
-    already support must come back with no shunt installed at all.
-    """
+    """A case the generators can already support gets no shunt at all."""
     solved = pn.solve_feasibility(pn.solve_feasibility(two_bus(qload=60.)), ac=True)
     assert not (np.abs(solved['bus'][:, 5]) > 1e-6).any()
     assert solved['gen'][0, 2] == pytest.approx(65.68, abs=1.)
@@ -116,7 +112,7 @@ def test_ac_raises_a_rating_only_as_a_reported_last_resort(tmp_path, capsys):
 
 
 def test_ac_keeps_the_dc_limits_when_shunts_suffice():
-    """Sec. VI-B: the AC step enforces the limits the DC correction left."""
+    """The AC step enforces the limits the DC correction left."""
     dc = ef.solve_dc_feasibility(two_bus(qload=60.))
     ac = ef.solve_ac_feasibility(dc)
     np.testing.assert_array_equal(ac['branch'][:, 5:8], dc['branch'][:, 5:8])

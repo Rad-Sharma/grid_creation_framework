@@ -8,18 +8,17 @@ The framework produces MATPOWER Version 2 cases and validation reports.
 Geographic coverage, inferred equipment, and operating feasibility are separate
 questions; solver convergence alone does not establish real-grid accuracy.
 
-**The numbered pipeline in `create_new_model/` is the Automate Grid Creation paper's method.**
+**The numbered pipeline in `create_new_model/` implements the Automate Grid Creation method.**
 Figures 2, 4 and 7 of the paper map onto `create_buses.py`, `create_lines.py` and
-`create_generators.py` respectively, and its Kenya case reproduces Table VII
-exactly. Follow [Pipeline Steps](#pipeline-steps) for a build intended to match
-the paper.
+`create_generators.py` respectively. Follow [Pipeline Steps](#pipeline-steps) to
+build a region.
 
 The shared topology engine and the scenario/dispatch workflow in
 [MODEL_QUALITY.md](MODEL_QUALITY.md) are a separate, stricter track: they preserve
 station sections around conflicting connections, require reviewed transformer
 evidence, and never expand equipment limits to obtain an AC solution. That track
-is useful for equipment-evidence work but is **not** the published method and does
-not reproduce Table VII.
+is useful for equipment-evidence work but is **not** the numbered pipeline's
+method, and its cases differ from that pipeline's.
 
 ---
 
@@ -118,12 +117,12 @@ before that file existed adopts the current settings with a warning that they
 were never checked against Step 1.
 
 These seven settings are the user inputs of the Automate Grid Creation paper's Table VI. Two further
-settings control Automate Grid Creation paper behaviour and should normally be left alone:
+settings change modelling behaviour and should normally be left alone:
 
 | Setting | Default | Effect |
 |---|---|---|
-| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island — Kenya drops from 143 branches to 134 and no longer matches Table VII. |
-| `FUEL_COST_BASIS` | `"us"` | Table IV. `"us"` reproduces the published Table V coefficients. `"global"` rescales each curve by that fuel's global/US price ratio; the Automate Grid Creation paper prints the global column but never states how to apply it, so results using it must be reported as departing from Table V. |
+| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island (Kenya drops from 143 branches to 134). |
+| `FUEL_COST_BASIS` | `"us"` | Table IV. `"us"` uses the Table V coefficients unchanged. `"global"` rescales each curve by that fuel's global/US price ratio (see Step 7). |
 
 ---
 
@@ -300,10 +299,8 @@ is not a drop-in replacement for this step.
 python resolve_unmatched.py --auto
 ```
 
-Answers every prompt by rule instead of asking. **This goes beyond the Automate
-Grid Creation paper**, whose Sec. IV.B.3 puts a reviewer here and whose
-conclusion names full automation as future work, so a case built this way is not
-a reviewed model. It gives a first model of a large region without thousands of
+Answers every prompt by rule instead of asking, so **a case built this way is not
+a reviewed model**. It gives a first model of a large region without thousands of
 prompts; the decisions it made still need review.
 
 **How it answers.** Each rule answers with the command a reviewer could have
@@ -475,7 +472,7 @@ Table V of the Automate Grid Creation paper, parameterised by fuel type and Pmax
 Zero-cost fuels (solar, wind, nuclear, geothermal) receive c0 = c1 = c2 = 0.
 
 Table IV's fuel prices are selected by `FUEL_COST_BASIS`. The default `"us"`
-reproduces Table V exactly. `"global"` multiplies all three coefficients of a
+uses the Table V coefficients unchanged. `"global"` multiplies all three coefficients of a
 generator's curve by that fuel's global/US price ratio, which reference [48]'s
 heat-rate construction makes exact. Hydro and the zero-cost categories are never
 rescaled; internal combustion is rescaled but flagged approximate because [48]
@@ -507,32 +504,30 @@ are appended to the branch matrix automatically.
 Attempts two feasibility relaxations and exports a variant only when the
 solver succeeds and the resulting case passes independent residual checks:
 
-**DC relaxation** (Sec. VI-A):
+**DC relaxation**:
 Solves a DC OPF with a slack variable on each line thermal limit, balancing
 power at every bus. The two-norm penalty M·Σ(P_sl²) spreads any needed
-expansion rather than making one large change to a single limit. Following the
-paper and the Ghana model it cites, the limits are sized with every load raised
-by `DC_LOAD_STRESS` in `config.py` (default 1.10, i.e. 10%); neither paper gives
-the factor, so state the value you use. The case is then solved again at its
+expansion rather than making one large change to a single limit. The limits are
+sized with every load raised by `DC_LOAD_STRESS` in `config.py` (default 1.10,
+i.e. 10%), which leaves headroom for peak demand and demand growth; state the
+value you use when reporting results. The case is then solved again at its
 nominal loads under the expanded limits, and that dispatch is exported:
 generator Pg is the optimal DC dispatch and Qg = 0.
 
-**AC relaxation** (Sec. VI-B):
+**AC relaxation**:
 Adds reactive slack to every bus's reactive balance and solves the AC OPF with
 an l1 penalty M·Σ|Q_sh| on it, so a bus gets a shunt only when reactive support
-is needed; this is how the paper minimises the number of shunts. A few
-reweighted rounds, each dividing a bus's penalty by what it drew last time,
-leave fewer shunts still. The slack is then converted to fixed shunt
+is needed, which keeps the number of shunts small. A few reweighted rounds, each
+dividing a bus's penalty by what it drew last time, leave fewer shunts still. The slack is then converted to fixed shunt
 susceptances and the case is re-solved without it. PyPOWER's interior point
 solver fails numerically on some cases at the full weight (M = 1e4), so the
 weight steps down to 1e3 and then 1e2 and the step prints the one it used.
 Generator Pg and Qg are set to the optimal AC dispatch values.
 
-The AC step keeps the thermal limits from the DC relaxation, as the paper says.
-Those limits come from a lossless DC model, and on some cases (Taiwan) the AC
-solution needs more active power on a few lines than they allow, which no shunt
-can supply. Only then are those line ratings raised, as a last resort the paper
-does not describe: the step says so, and
+The AC step keeps the thermal limits from the DC relaxation. Those limits come
+from a lossless DC model, and on some cases (Taiwan) the AC solution needs more
+active power on a few lines than they allow, which no shunt can supply. Only
+then are those line ratings raised, as a last resort: the step says so, and
 `matpower_files/{region}_ac_raised_ratings.csv` lists every line raised and by
 how much.
 
@@ -619,10 +614,9 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-`tests/test_paper_methodology.py` pins the implementation to the Automate Grid Creation paper:
-Table VII's Kenya counts, the Sec. III.B compound-voltage transformer, the
-Table V coefficients, the Table IV price ratios, and the Sec. IV.B.1 Step 3
-voltage-filter rules.
+`tests/test_paper_methodology.py` covers the Kenya bus, generator and branch
+counts, the Sec. III.B compound-voltage transformer, the Table V coefficients,
+the Table IV price ratios, and the Sec. IV.B.1 Step 3 voltage-filter rules.
 
 The remaining tests cover bus/transformer renumbering, transformer-only connections,
 manual voltage tiers, empty transformer files, demand/export conservation,

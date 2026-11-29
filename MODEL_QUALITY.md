@@ -184,13 +184,12 @@ many islands even while the implementation passes its software tests.
 generation, geographic benchmarking, and operating feasibility. Coverage fractions
 remain unknown until compared with an independent inventory. Fixed-dispatch diagnostics must be reported separately from AC-OPF results.
 
-The numbered country CSV pipeline is the Automate Grid Creation paper's published method and is
-documented in [README.md](README.md); it reproduces the paper's Kenya model
-exactly. It shares normally-open/mixed-circuit filtering, and it creates
-voltage-tier transformers by default because Sec. III.B requires them. It has not
-been rewritten into a breaker-level model.
+The numbered country CSV pipeline implements the Automate Grid Creation method
+and is documented in [README.md](README.md). It shares normally-open/mixed-circuit
+filtering, and it creates voltage-tier transformers by default (Sec. III.B). It
+has not been rewritten into a breaker-level model.
 
 Use this shared regional engine when you need station-section safeguards and
-reviewed equipment evidence, and the numbered pipeline when you need the
-published method. Do not assume either inherits the other's guarantees merely
+reviewed equipment evidence, and the numbered pipeline for the country models it
+builds. Do not assume either inherits the other's guarantees merely
 because their source data is similar.

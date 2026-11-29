@@ -3,13 +3,12 @@
 Network admittances and solver power variables use per unit. CSV/MATPOWER
 dispatch, demand, ratings and bus shunts use MW/MVAr on the case baseMVA.
 
-The DC correction of Automate Grid Creation Sec. VI-A (equation (4) of the
-longer draft) is a convex QP and is solved as one: HiGHS settles feasibility
-exactly and warm-starts a trust-region solve on analytic derivatives. Its line
-limits are sized with the loads raised by a stress factor.
-The AC correction of Sec. VI-B is non-convex, so it is solved through PyPOWER's
-own AC OPF with l1-penalised reactive slack at each bus, then converted to the
-shunts the section asks for and re-verified against the exact nonlinear model.
+The DC correction (equation (4)) is a convex QP and is solved as one: HiGHS
+settles feasibility exactly and warm-starts a trust-region solve on analytic
+derivatives. Its line limits are sized with the loads raised by a stress factor.
+The AC correction is non-convex, so it is solved through PyPOWER's own AC OPF
+with l1-penalised reactive slack at each bus, then converted to fixed shunts and
+re-verified against the exact nonlinear model.
 """
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp, minimize
@@ -330,12 +329,11 @@ def island_labels_from_case(data):
 
 
 def _solve_dc(data, penalty, load_stress=1.):
-    """Sec. VI-A: the least extra line capacity that makes DCOPF feasible.
+    """The least extra line capacity that makes DCOPF feasible.
 
-    The extra capacity is sized "while slightly increasing the load demands to
-    further stress the system": every positive bus load is multiplied by
-    load_stress, the relaxation is solved, and the line limits it settles on are
-    kept. The case is then solved again at its nominal loads under those limits,
+    The extra capacity is sized under stressed load: every positive bus load is
+    multiplied by load_stress, the relaxation is solved, and the line limits it
+    settles on are kept. The case is then solved again at its nominal loads under those limits,
     so the dispatch exported is the one for the demand the case actually carries.
     That second solve adds capacity only if the nominal dispatch needs some the
     stressed one did not.
@@ -361,7 +359,7 @@ def _solve_dc(data, penalty, load_stress=1.):
 
 
 def _relax_dc(data, penalty):
-    """Automate Grid Creation equation (4) at the loads the case carries.
+    """Equation (4) at the loads the case carries.
 
     HiGHS answers feasibility exactly and warm-starts the convex QP that the
     equation actually states, which a trust-region method then solves.
@@ -488,7 +486,7 @@ def _run_opf(case):
     return None
 
 
-# Sec. VI-B's penalty is tried at its full weight first. PIPS fails numerically
+# The shunt penalty is tried at its full weight first. PIPS fails numerically
 # at that weight on some cases (Uruguay and Kenya do, at M = 1e4) although they
 # solve once it is lighter, so it steps down by these factors and keeps the
 # heaviest weight that solves.
@@ -506,15 +504,15 @@ SHUNT_FLOOR_MVAR = 1.
 def _reactive_opf(data, allowance, weights):
     """AC OPF with penalised reactive slack at each bus whose allowance is nonzero.
 
-    Sec. VI-B adds slack to each bus's reactive balance and penalises it so that
-    it is used only where needed. PyPOWER can optimise a generator's Q but not a
+    Reactive slack is added to each bus's reactive balance and penalised so
+    that it is used only where needed. PyPOWER can optimise a generator's Q but not a
     bus susceptance, so each bus gets two sources with no active power, one on
     [0, allowance] and one on [-allowance, 0], and a linear cost on each through
     PyPOWER's general cost (N, Cw) adds weights[i] * |Q_i| ($/h, Q in p.u.), an
     l1 penalty. PyPOWER's own reactive-power costs cannot carry it: its Hessian
     code reads the cost rows one row off and then fails on a two-dimensional
-    truth test. _solve_ac converts what the sources draw into the shunts of
-    Sec. VI-B once the schedule settles.
+    truth test. _solve_ac converts what the sources draw into fixed shunts once
+    the schedule settles.
     """
     bus, gen, base = data["bus"], data["gen"], data["baseMVA"]
     nb, ng = len(bus), len(gen)
@@ -551,13 +549,13 @@ def _reactive_opf(data, allowance, weights):
 
 
 def _penalised(data, allowance, penalty):
-    """The heaviest step of the Sec. VI-B penalty that PIPS can solve, or None."""
+    """The heaviest step of the shunt penalty that PIPS can solve, or None."""
     for step in PENALTY_STEPS:
         weight = penalty * step
         attempt = _reactive_opf(data, allowance, np.full(len(data["bus"]), weight))
         if attempt is not None:
             if step < 1.:
-                print(f"  Sec. VI-B: the shunt penalty solved at {weight:g} per p.u., "
+                print(f"  AC: the shunt penalty solved at {weight:g} per p.u., "
                       f"not the full {penalty:g}; PIPS failed numerically at the "
                       "heavier weights.")
             return attempt, weight
@@ -593,9 +591,8 @@ def _apparent_flows(solved):
 def _relieve_thermal(data, allowance, penalty, margin=1e-3, steps=8):
     """Raise line ratings when shunts alone cannot make the case AC-feasible.
 
-    This is a last resort that Sec. VI-B does not describe: the paper adds
-    reactive support only through shunts and keeps the limits from Sec. VI-A.
-    Those limits come from a DC model without losses or reactive flow, and on
+    This is a last resort: otherwise the AC step adds reactive support only
+    through shunts and keeps the limits from the DC correction. Those limits come from a DC model without losses or reactive flow, and on
     some cases (Taiwan) the AC solution needs more active power on a few lines
     than they allow, which no shunt can supply. The ceiling is the apparent flow
     of a solve with no thermal limits; the ratings are then walked back towards
@@ -639,21 +636,21 @@ def _relieve_thermal(data, allowance, penalty, margin=1e-3, steps=8):
         # Preserve zero (unlimited) emergency ratings.
         update = grew & (branch[:, col] > 0)
         branch[update, col] = np.maximum(branch[update, col], expanded[update])
-    print(f"  Sec. VI-B could not be met with shunts alone: raised the ratings of "
+    print(f"  AC: shunts alone could not make the case feasible; raised the ratings of "
           f"{int(grew.sum())} line(s) by {(expanded - original)[grew].sum():.1f} MVA "
           "in total as a last resort.")
     return True
 
 
 def _solve_ac(data, max_bsh, penalty):
-    """Sec. VI-B: the fewest shunts that make the ACOPF feasible.
+    """The fewest shunts that make the ACOPF feasible.
 
     Reactive slack at every bus, penalised by an l1 term so that it stays at
     zero unless reactive support is needed, then reweighted to leave fewer
     shunts still. The surviving draws become fixed shunts and the case is
     re-solved without any source, so what check_solution validates is the case
     that gets exported. Line ratings are raised only if no shunt schedule can
-    satisfy the limits from Sec. VI-A (see _relieve_thermal).
+    satisfy the limits from the DC correction (see _relieve_thermal).
     """
     bus, gen = data["bus"], data["gen"]
     base, n = data["baseMVA"], len(bus)
@@ -676,8 +673,8 @@ def _solve_ac(data, max_bsh, penalty):
     solved, reactive = best
     keep = np.abs(reactive) > POWER_TOL_MVA
     # MATPOWER Bs is MVAr at 1.0 pu and a fixed shunt supplies Bs*V^2, so this
-    # reproduces exactly the injection the source was making. Sec. VI-B adds
-    # shunts *in addition to* any already in the network, and the source was
+    # reproduces exactly the injection the source was making. New shunts are
+    # added *in addition to* any already in the network, and the source was
     # drawing on top of that one, so the two add; overwriting would quietly
     # remove reactive support the case already had.
     bus[:, 5] = existing_shunt + np.where(keep, reactive / solved["bus"][:, 7]**2, 0.)
@@ -696,7 +693,7 @@ def _solve_ac(data, max_bsh, penalty):
     warm["gen"][:, 1:3] = solved["gen"][:, 1:3]
     final = _run_opf(warm) or _run_opf(dict(warm, bus=bus.copy(), gen=gen.copy()))
     if final is None:
-        print("  Sec. VI-B: keeping the converted shunt schedule; the source-free "
+        print("  AC: keeping the converted shunt schedule; the source-free "
               "OPF did not re-converge, so this point is feasible but not re-optimised.")
         final = solved
     gen[:, 1:3] = final["gen"][:len(gen), 1:3]
@@ -710,7 +707,7 @@ def _solve_ac(data, max_bsh, penalty):
 
 
 def solve_feasibility(data, ac=False, penalty=1e4, max_bsh=5.0, load_stress=1.):
-    """Sec. VI-A (ac=False) or VI-B (ac=True); load_stress applies to VI-A only."""
+    """DC correction (ac=False) or AC correction (ac=True); load_stress is DC only."""
     validate_case(data)
     data = dict(data)
     for key in ("bus", "gen", "branch", "gencost"):

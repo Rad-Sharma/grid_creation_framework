@@ -3,8 +3,8 @@ ensure_feasibility.py
 
 Attempts DC and AC feasibility relaxations; exports only validated solutions.
 
-DC correction  (Automate Grid Creation Sec. VI-A)
--------------------------------------------------
+DC correction
+-------------
   min  Σ_G C_i(P_Gi) + M Σ_{ij∈L} (P_ij^sl)²
   s.t. DC power balance at every bus
        P_Gi^min ≤ P_Gi ≤ P_Gi^max
@@ -12,22 +12,21 @@ DC correction  (Automate Grid Creation Sec. VI-A)
        −P_ij^max − P_ij^sl ≤ P_ij ≤ P_ij^max + P_ij^sl
        P_ij^sl ≥ 0
   Slack P^sl is the extra line capacity needed for feasibility. It is sized
-  with every load raised by config.DC_LOAD_STRESS ("slightly increasing the
-  load demands to further stress the system"); the case is then solved again at
-  its nominal loads under the expanded limits. Qg = 0 in the DC case.
+  with every load raised by config.DC_LOAD_STRESS, which leaves headroom for
+  peak demand and demand growth; the case is then solved again at its nominal
+  loads under the expanded limits. Qg = 0 in the DC case.
 
-AC correction  (Sec. VI-B)
---------------------------
+AC correction
+-------------
   min  Σ_g C_g(P_Gg) + M Σ_{i∈B} |Q_i^sh|
   s.t. AC power balance at every bus, with reactive slack Q_i^sh = B_i^sh V_i²
        generator, voltage, thermal and angle-difference limits
        |B_i^sh| ≤ B^sh,max
   The l1 penalty keeps each slack at zero unless reactive support is needed,
-  which is how the paper minimises the number of shunts; a few reweighted
-  rounds (penalty divided by last round's draw) reduce the count further. The
-  thermal limits are those from the DC correction. Only if no shunt schedule
-  can meet them are line ratings raised, as a reported last resort that the
-  paper does not describe.
+  which keeps the number of shunts small; a few reweighted rounds (penalty
+  divided by last round's draw) reduce the count further. The thermal limits
+  are those from the DC correction. Only if no shunt schedule can meet them are
+  line ratings raised, as a reported last resort.
 
 Outputs
 -------
@@ -106,8 +105,8 @@ def load_matpower(path: Path):
 def solve_dc_feasibility(data: dict, load_stress: float = 1.0) -> dict:
     """Return a DC case only after validating every bus balance and limit.
 
-    load_stress raises every load while the line limits are sized (Sec. VI-A);
-    the pipeline passes config.DC_LOAD_STRESS.
+    load_stress raises every load while the line limits are sized; the
+    pipeline passes config.DC_LOAD_STRESS.
     """
     return solve_feasibility(data, ac=False, penalty=M_PENALTY, load_stress=load_stress)
 
@@ -120,8 +119,9 @@ def solve_ac_feasibility(data: dict) -> dict:
 def report_raised_ratings(dc: dict, ac: dict, path: Path) -> int:
     """List the lines whose AC rating exceeds the DC case's, and return how many.
 
-    Sec. VI-B keeps the DC correction's limits, so any line here was raised as
-    the last resort in power_network._relieve_thermal. A file left by an earlier
+    The AC step keeps the DC correction's limits unless shunts alone cannot
+    meet them, so any line here was raised as the last resort in
+    power_network._relieve_thermal. A file left by an earlier
     run is removed when nothing was raised, so it cannot describe another case.
     """
     before, after = dc['branch'][:, 5], ac['branch'][:, 5]
@@ -302,7 +302,7 @@ if __name__ == "__main__":
 
     # ── DC feasibility ────────────────────────────────────────
     print("\n" + "=" * 60)
-    print("DC FEASIBILITY  (Sec. VI-A)")
+    print("DC FEASIBILITY  (line-limit slack)")
     print("=" * 60)
     print(f"  Line limits sized with every load raised by "
           f"{config.DC_LOAD_STRESS - 1:.1%} (DC_LOAD_STRESS = {config.DC_LOAD_STRESS}); "
@@ -313,7 +313,7 @@ if __name__ == "__main__":
 
     # ── AC feasibility ────────────────────────────────────────
     print("\n" + "=" * 60)
-    print("AC FEASIBILITY  (Sec. VI-B, l1 shunt penalty)")
+    print("AC FEASIBILITY  (l1 shunt penalty)")
     print("=" * 60)
     ac_data = solve_ac_feasibility(dc_data)   # warm-start from DC solution
     ac_path = MPOWER_DIR / f"{region}_ac_feasible.m"
@@ -325,7 +325,7 @@ if __name__ == "__main__":
                                    MPOWER_DIR / f"{region}_ac_raised_ratings.csv")
     if raised:
         print(f"  The AC case raises {raised} line rating(s) above the DC case's; "
-              f"see {region}_ac_raised_ratings.csv. Sec. VI-B does not describe this.")
+              f"see {region}_ac_raised_ratings.csv.")
 
     print("\n" + "=" * 60)
     print("Done.")
