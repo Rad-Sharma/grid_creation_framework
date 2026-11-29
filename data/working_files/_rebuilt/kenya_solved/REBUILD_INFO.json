@@ -3,5 +3,18 @@
   "review_policy": "assisted",
   "supersedes": "../kenya/ (built before the fragmentation, naming and load-allocation fixes)",
   "assumptions": "COUNTRY_CAPACITY_MW = 3200 distributes 912 MW over the 30 plants OSM gives no capacity for, weighted by the median capacity of tagged plants on the same fuel. Those capacities are assumed, not measured; matpower_kenya_generators.csv flags them with capacity_assumed. LOAD_MODEL_METHOD=legacy_ridge. Everything else is pipeline default, including the +/-60 deg branch angle limit.",
-  "result": "138 buses, 170 branches (21 transformers), 75 generators, ONE island. DC and AC feasible. AC power flow converges (Vmin 1.034, Vmax 1.100, all buses in band, losses 159.3 MW). AC OPF solves. constrained_dispatch.py reports full_case_validated: true."
+  "result": "138 buses, 170 branches (21 transformers), 75 generators, ONE island. DC and AC feasible. AC operating point: Vmin 0.900, Vmax 1.100, every bus inside [0.9, 1.1], losses 171.6 MW. check_solution passes against the exact nonlinear model and runpf converges back to the stored operating point, but constrained_dispatch.py does NOT validate it: PyPOWER's PIPS does not converge on it from its own starting point, which is a solver limitation, not evidence about the case.",
+  "feasibility": {
+    "regenerated": "2026-11-29",
+    "dc_load_stress": 1.1,
+    "dc_raised_ratings": 4,
+    "dc_raised_mva": 422.7,
+    "shunt_buses": 12,
+    "shunt_mvar": 826.4,
+    "largest_shunt_mvar": 157.1,
+    "shunt_penalty_weight": 1000.0,
+    "ac_raised_ratings": 0,
+    "ac_raised_mva": 0.0,
+    "reoptimised_after_shunts_fixed": false
+  }
 }

@@ -2,8 +2,21 @@
   "region": "taiwan",
   "review_policy": "assisted",
   "rebuilt_at": "2026-09-21T21:42:44.042845+00:00",
-  "note": "Rebuilt from OSM with the corrected pipeline (defects 29-34). NOT a reviewed model: Step 3 was answered by auto_review.py assisted. The first Taiwan case that runs; the Automate Grid Creation paper leaves Taiwan's row of Table VII blank.",
+  "note": "Rebuilt from OSM with the corrected pipeline (defects 29-34). NOT a reviewed model: Step 3 was answered by auto_review.py assisted. The first Taiwan case that runs.",
   "assumptions": "LOAD_MODEL_METHOD=legacy_ridge; COUNTRY_DEMAND_MW=31400 (Taiwan's average demand), NATIONAL_EXPORT_MW=0 (no interconnection), COUNTRY_CAPACITY_MW=0 - none needed, because the 71 plants OSM tags carry 44 788 MW against 31 400 MW of demand, a margin of 1.43. The other 372 plants have no OSM capacity and are out of service, as Sec. V-B-2 intends. MIN_TRANSMISSION_VOLTAGE_V=115000, +/-60 deg branch angle limit, everything else pipeline default. The stale satellite cache was refused, so NTL/GHSL come from the declared NZ proxy.",
-  "result": "392 buses, 807 branches (87 transformers), 443 generators, ONE island. check_topology reports 0 self-loops, 0 voltage-incompatible endpoints of 1440, busiest bus degree 16. DC and AC feasible. AC power flow converges: Vmin 1.076, Vmax 1.100, every bus inside [0.9, 1.1], losses 1110.6 MW (3.5 %) on 31 400 MW. check_solution passes against the exact nonlinear model, max branch angle difference 32.9 deg. 370 shunts above 1 MVAr (296 capacitive, 74 reactive), largest 334.5 MVAr.",
-  "caveat": "constrained_dispatch.py does NOT validate this case: PyPOWER's PIPS will not re-converge on it at any tolerance in the ladder, the same difficulty defect 32 describes. That is a solver limitation, not evidence about the case. runpf converges on it, check_solution passes against the exact nonlinear model, and PowerModels.jl 0.21.5 with Ipopt 1.14.1 solves all four formulations of this exported case: DC 7.584e6, SOC 8.741e6, QC 8.741e6, AC 8.762e6, in the order a correct relaxation hierarchy requires."
+  "result": "392 buses, 807 branches (87 transformers), 443 generators, ONE island. check_topology reports 0 self-loops, 0 voltage-incompatible endpoints of 1440, busiest bus degree 16. DC and AC feasible. AC operating point: Vmin 0.971, Vmax 1.100, every bus inside [0.9, 1.1], losses 1173.0 MW (3.7 %) on 31 400 MW. Shunts at 100 buses (96 above 1 MVAr), 8524 MVAr in total, largest 384.4 MVAr.",
+  "caveat": "The AC case raises 34 line ratings by 4326 MVA above the DC case's: on those lines the AC solution needs more active power than the DC limits allow, which no shunt can supply. taiwan_ac_raised_ratings.csv lists them. check_solution passes against the exact nonlinear model and runpf converges back to the stored operating point, but constrained_dispatch.py does NOT validate it: PyPOWER's PIPS does not converge on it from its own starting point, which is a solver limitation, not evidence about the case.",
+  "feasibility": {
+    "regenerated": "2026-11-29",
+    "dc_load_stress": 1.1,
+    "dc_raised_ratings": 114,
+    "dc_raised_mva": 31489.7,
+    "shunt_buses": 100,
+    "shunt_mvar": 8524.2,
+    "largest_shunt_mvar": 384.4,
+    "shunt_penalty_weight": 10000.0,
+    "ac_raised_ratings": 34,
+    "ac_raised_mva": 4325.9,
+    "reoptimised_after_shunts_fixed": false
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "case_sha256": "17c6d899cfde20fb976c51bd2672b60102c42891aef298db932e4cc90e68b7f8",
+  "case_sha256": "a6028579dbc2ace3cde6b15ad9eb5c1d6a189821213c64bcdcbc99965598fe8e",
   "full_case_validated": true,
   "equipment_relaxed": false,
   "load_reduced": false,
@@ -12,7 +12,7 @@
       "solver_success": true,
       "feasibility_tolerance": 1e-08,
       "warnings": [],
-      "residual_mva": 1.319025169128081e-07,
+      "residual_mva": 2.1996043650869644e-08,
       "thermal_mva": 0.0,
       "voltage_pu": 0.0,
       "pg_mw": 0.0,
