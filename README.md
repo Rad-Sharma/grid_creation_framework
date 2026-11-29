@@ -620,30 +620,3 @@ shunts in MATPOWER MW/MVAr units. Solver iteration limits are failures, not
 convergence. Returned cases must pass a 0.0001 MVA balance/thermal tolerance;
 voltage and angle bounds use a 1e-7 tolerance. Export retains sufficient numeric
 precision for round-trip validation.
-
-### Checking a built region
-
-```bash
-python create_new_model/check_topology.py --region kenya
-```
-
-Reports the three defect classes that the automated passes cannot create but the
-manual review of Step 3 can: self-loops left after review, endpoints whose bus
-and line voltages disagree, and `base_kV` values written in kV instead of volts.
-It also prints the busiest bus and the next busiest, which exposes a review
-session that dumped many endpoints onto one bus. Exit status is 1 when any
-defect is found. **Every case currently checked into this repository fails it**,
-including the four regions of Table VII, so treat those files as needing a
-rebuild rather than as reference models.
-
-**Previously generated files are not repaired automatically.** Some checked-in
-regional transformer tables contain stale IDs or name/ID mismatches. Rebuild
-steps 1–8 in order from the OSM inputs and repeat any manual endpoint review
-before running feasibility. Do not mix new tables with older predictions,
-generator assignments, or cost curves. Unknown or stale transformer endpoints
-now stop assembly instead of silently producing an incorrect network.
-
-The SLSQP implementation still uses dense matrices and is intended for modest
-networks. Passing these tests does not establish convergence or performance for
-a statewide Texas case, or validate the geographic/load assumptions. A large
-regional case may require a sparse OPF solver and further data calibration.
