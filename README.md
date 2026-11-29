@@ -507,16 +507,34 @@ are appended to the branch matrix automatically.
 Attempts two feasibility relaxations and exports a variant only when the
 solver succeeds and the resulting case passes independent residual checks:
 
-**DC relaxation** (`eq:slack_dcopf`):
-Solves a DC OPF with slack variables on line thermal limits. The penalty term
-M·Σ(P_sl²) minimises the magnitude of any needed limit expansion. Generator
-Pg values are set to the optimal DC dispatch; Qg = 0.
+**DC relaxation** (Sec. VI-A):
+Solves a DC OPF with a slack variable on each line thermal limit, balancing
+power at every bus. The two-norm penalty M·Σ(P_sl²) spreads any needed
+expansion rather than making one large change to a single limit. Following the
+paper and the Ghana model it cites, the limits are sized with every load raised
+by `DC_LOAD_STRESS` in `config.py` (default 1.10, i.e. 10%); neither paper gives
+the factor, so state the value you use. The case is then solved again at its
+nominal loads under the expanded limits, and that dispatch is exported:
+generator Pg is the optimal DC dispatch and Qg = 0.
 
-**AC relaxation** (`eq:shunt_acopf`):
-Solves an AC OPF with additional shunt susceptance variables at each bus.
-The penalty term M·Σ(B_sh²) follows equation (5a) of the Automate Grid Creation paper. It reduces
-shunt magnitudes but does not directly minimise the number of shunt devices.
+**AC relaxation** (Sec. VI-B):
+Adds reactive slack to every bus's reactive balance and solves the AC OPF with
+an l1 penalty M·Σ|Q_sh| on it, so a bus gets a shunt only when reactive support
+is needed; this is how the paper minimises the number of shunts. A few
+reweighted rounds, each dividing a bus's penalty by what it drew last time,
+leave fewer shunts still. The slack is then converted to fixed shunt
+susceptances and the case is re-solved without it. PyPOWER's interior point
+solver fails numerically on some cases at the full weight (M = 1e4), so the
+weight steps down to 1e3 and then 1e2 and the step prints the one it used.
 Generator Pg and Qg are set to the optimal AC dispatch values.
+
+The AC step keeps the thermal limits from the DC relaxation, as the paper says.
+Those limits come from a lossless DC model, and on some cases (Taiwan) the AC
+solution needs more active power on a few lines than they allow, which no shunt
+can supply. Only then are those line ratings raised, as a last resort the paper
+does not describe: the step says so, and
+`matpower_files/{region}_ac_raised_ratings.csv` lists every line raised and by
+how much.
 
 Run directly:
 

@@ -116,6 +116,15 @@ EXPECT_CONNECTED_GRID = True
 # more than this is telling you a corridor is near its stability limit.
 BRANCH_ANGLE_LIMIT_DEG = 60
 
+# Sec. VI-A sizes the extra line capacity "while slightly increasing the load
+# demands to further stress the system", following the Ghana model [8], which
+# computed its slacks "under slightly overloaded conditions" for peak demand and
+# demand growth. Neither paper gives the factor, so this is a modelling choice
+# and should be stated wherever results are reported. Every positive bus load is
+# multiplied by it while the line limits are sized; the exported cases keep the
+# nominal loads. 1.0 sizes the limits at nominal demand.
+DC_LOAD_STRESS = 1.10
+
 
 # ===========================================================================
 # PREDICT BUS LOADS THRESHOLDS — edit these to tune load prediction
