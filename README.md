@@ -585,6 +585,10 @@ python -m pip install -r requirements.txt
 requirements include the runtime requirements, so both installation paths use
 the same dependency list.
 
+MATLAB with [MATPOWER](https://matpower.org) is optional. `constrained_dispatch.py
+--matpower <folder>` uses it to retry islands that PYPOWER cannot solve (see
+MODEL_QUALITY.md). Without it, those islands are reported as solver failures.
+
 ## Troubleshooting Steps 4 and 5
 
 Run `check_inputs.py --stage 4` or `--stage 5` from `create_new_model/` first.
