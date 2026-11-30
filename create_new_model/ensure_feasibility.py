@@ -50,7 +50,7 @@ from power_network import solve_feasibility, check_solution
 
 import config
 from pipeline_integrity import (dispatchability_report,
-                                describe_dispatchability)
+                                describe_dispatchability, describe_fragmentation)
 
 warnings.filterwarnings("ignore")
 
@@ -299,6 +299,10 @@ if __name__ == "__main__":
     if advice:
         print()
         raise SystemExit(advice)
+    fragmented = describe_fragmentation(report)
+    if fragmented:
+        print(f"  NOTE: {fragmented} Every island can serve its own load, so the "
+              "case is solved island by island.")
 
     # ── DC feasibility ────────────────────────────────────────
     print("\n" + "=" * 60)

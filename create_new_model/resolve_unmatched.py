@@ -312,6 +312,18 @@ def is_null(v) -> bool:
     return v is None or (isinstance(v, float) and math.isnan(v))
 
 
+def auto_join_island(report, limit_km):
+    """The separate network the automatic review joins next, or None.
+
+    Unattended, only a hop between buses of one voltage, no longer than
+    limit_km (config.AUTO_CONNECT_KM), is bridged; a longer gap or a voltage
+    change is left for a reviewer.
+    """
+    return next((i for i in report["islands"]
+                 if i["nearest_from"] is not None and i["voltage_compatible"]
+                 and i["gap_km"] <= limit_km), None)
+
+
 def _line_length_km(coords: list) -> float:
     return sum(
         geodesic((coords[i][1], coords[i][0]),
@@ -1555,14 +1567,11 @@ def main(argv=None):
                 break
             print(describe_islands(report, expect_connected=False))
             if log.mode == "automatic":
-                # Unattended, only a short hop between buses of one voltage is
-                # added; a longer gap or a voltage change is left for a reviewer.
-                island = next((i for i in report["islands"]
-                               if i["nearest_from"] is not None and i["voltage_compatible"]
-                               and i["gap_km"] <= AUTO_CONNECT_KM), None)
+                limit = float(getattr(config, "AUTO_CONNECT_KM", AUTO_CONNECT_KM))
+                island = auto_join_island(report, limit)
                 if island is None:
                     print("  No remaining gap is a voltage-compatible hop within "
-                          f"{AUTO_CONNECT_KM:g} km; left for review.")
+                          f"{limit:g} km; left for review.")
                     break
             else:
                 island = report["islands"][0]

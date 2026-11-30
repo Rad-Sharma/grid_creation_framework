@@ -548,13 +548,13 @@ def _reactive_opf(data, allowance, weights):
     return solved, reactive
 
 
-def _penalised(data, allowance, penalty):
+def _penalised(data, allowance, penalty, quiet=False):
     """The heaviest step of the shunt penalty that PIPS can solve, or None."""
     for step in PENALTY_STEPS:
         weight = penalty * step
         attempt = _reactive_opf(data, allowance, np.full(len(data["bus"]), weight))
         if attempt is not None:
-            if step < 1.:
+            if step < 1. and not quiet:
                 print(f"  AC: the shunt penalty solved at {weight:g} per p.u., "
                       f"not the full {penalty:g}; PIPS failed numerically at the "
                       "heavier weights.")
@@ -605,7 +605,7 @@ def _relieve_thermal(data, allowance, penalty, margin=1e-3, steps=8):
         return False
     probe = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in data.items()}
     probe["branch"][limited, 5:8] = UNLIMITED_MVA
-    attempt, weight = _penalised(probe, allowance, penalty)
+    attempt, _ = _penalised(probe, allowance, penalty, quiet=True)
     if attempt is None:
         return False
     original = branch[:, 5].copy()
@@ -614,12 +614,14 @@ def _relieve_thermal(data, allowance, penalty, margin=1e-3, steps=8):
     ceiling = np.maximum(original, _apparent_flows(attempt[0]) * (1. + margin))
     if not (limited & (ceiling > original + POWER_TOL_MVA)).any():
         return False
-    weights = np.full(len(data["bus"]), weight)
 
     def solves(rate):
+        # The weight that solved without limits may fail once they bind (Kenya
+        # solves at 1e4 unlimited but needs 1e3 at the ceiling), so each trial
+        # steps the penalty down just as the main solve does.
         trial = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in data.items()}
         trial["branch"][limited, 5] = rate[limited]
-        return _reactive_opf(trial, allowance, weights) is not None
+        return _penalised(trial, allowance, penalty, quiet=True)[0] is not None
 
     if not solves(ceiling):
         return False

@@ -108,6 +108,13 @@ SUBSTATION_MERGE_RADIUS_M = 500
 # region that genuinely runs as more than one network.
 EXPECT_CONNECTED_GRID = True
 
+# Longest gap (km) the automatic Step 3 review (resolve_unmatched.py --auto)
+# bridges with a new line to join two separate networks. Only gaps between buses
+# of one voltage are bridged; a longer gap or a voltage change is left for a
+# reviewer. Raise it when an automatic build leaves load in a network with no
+# generation. Lines added this way carry osm_id "review:connect".
+AUTO_CONNECT_KM = 50.0
+
 # Branch angle-difference limit written into every line (MATPOWER angmin/angmax).
 # Eq. (4) does not constrain angle differences and Eq. (5j) does not state a
 # value, so this is a modelling default, not a measured one. A case that needs

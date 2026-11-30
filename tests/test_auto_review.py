@@ -230,6 +230,17 @@ def test_a_consistent_correction_replays_cleanly(unattended):
     assert out.tbus.tolist() == [3]
 
 
+def test_networks_are_joined_only_within_the_limit_and_at_one_voltage():
+    def island(gap_km, compatible=True):
+        return dict(nearest_from=1, nearest_to=2, gap_km=gap_km, voltage_compatible=compatible)
+
+    report = dict(islands=[island(21., compatible=False), island(189.), island(56.)])
+    assert review.auto_join_island(report, 50.) is None
+    assert review.auto_join_island(report, 100.)['gap_km'] == 56.
+    assert review.auto_join_island(report, 200.)['gap_km'] == 189.
+    assert review.auto_join_island(dict(islands=[island(21., compatible=False)]), 1e9) is None
+
+
 def test_auto_and_replay_cannot_be_combined():
     with pytest.raises(SystemExit):
         review.main(['--auto', '--replay'])

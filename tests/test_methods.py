@@ -111,6 +111,21 @@ def test_ac_raises_a_rating_only_as_a_reported_last_resort(tmp_path, capsys):
     assert ef.report_raised_ratings(dc, dc, path) == 0 and not path.exists()
 
 
+def test_the_last_resort_steps_the_penalty_down_once_limits_bind(monkeypatch):
+    """Kenya solves at the full weight with no limits but only at a lighter one
+    once the raised limits bind; the bisection must not give up at that point."""
+    real = pn._reactive_opf
+
+    def fussy(data, allowance, weights):
+        binding = (data['branch'][:, 5] < pn.UNLIMITED_MVA).any()
+        return None if binding and weights.max() >= ef.M_PENALTY else real(data, allowance, weights)
+
+    monkeypatch.setattr(pn, '_reactive_opf', fussy)
+    ac = ef.solve_ac_feasibility(ef.solve_dc_feasibility(two_bus(qload=0., rating=50.)))
+    pn.check_solution(ac, ac=True)
+    assert 50. < ac['branch'][0, 5] < 51.
+
+
 def test_ac_keeps_the_dc_limits_when_shunts_suffice():
     """The AC step enforces the limits the DC correction left."""
     dc = ef.solve_dc_feasibility(two_bus(qload=60.))

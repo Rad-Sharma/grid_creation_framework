@@ -41,6 +41,15 @@ def test_changing_a_setting_mid_build_is_refused(tmp_path):
         build_provenance.verify(Settings(MIN_TRANSMISSION_VOLTAGE_V=69000), tmp_path)
 
 
+def test_a_setting_added_after_the_region_was_started_is_not_a_change(tmp_path):
+    """A record made before AUTO_CONNECT_KM existed cannot say what it was."""
+    build_provenance.record(Settings(), tmp_path, 'create_buses')
+    build_provenance.verify(Settings(AUTO_CONNECT_KM=200.), tmp_path, 'create_lines')
+    build_provenance.record(Settings(AUTO_CONNECT_KM=200.), tmp_path / 'later', 'create_buses')
+    with pytest.raises(ValueError, match='AUTO_CONNECT_KM'):
+        build_provenance.verify(Settings(AUTO_CONNECT_KM=50.), tmp_path / 'later')
+
+
 def test_matching_settings_append_to_the_step_log(tmp_path):
     build_provenance.record(Settings(), tmp_path, 'create_buses')
     build_provenance.verify(Settings(), tmp_path, 'create_lines')
