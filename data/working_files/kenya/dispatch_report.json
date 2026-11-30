@@ -1,6 +1,6 @@
 {
   "case_sha256": "a36da741f0394af9dd74b4b70f02f95156c41e2ab8ad3d98ae13c089d6e0a748",
-  "full_case_validated": false,
+  "full_case_validated": true,
   "equipment_relaxed": false,
   "load_reduced": false,
   "limitation": "Timeout or solver failure is not an infeasibility proof; feasibility is not geographic accuracy",
@@ -9,11 +9,20 @@
       "component": 0,
       "buses": 139,
       "demand_mw": 2234.8284,
-      "solver_success": false,
-      "feasibility_tolerance": 1e-06,
+      "solver_success": true,
+      "feasibility_tolerance": 1e-08,
+      "gradient_tolerance": 1e-05,
       "warnings": [],
-      "passes": false,
-      "status": "solver_or_validation_failed"
+      "residual_mva": 2.8102813199669996e-06,
+      "thermal_mva": 5.531774149858393e-08,
+      "voltage_pu": 2.4482660343494445e-10,
+      "pg_mw": 3.077999261025255e-08,
+      "qg_mvar": 1.1915247455362987e-08,
+      "offline_generation_mva": 0.0,
+      "angle_deg": 0.0,
+      "passes": true,
+      "status": "validated",
+      "solver": "PYPOWER PIPS"
     },
     {
       "component": 1,
@@ -21,6 +30,7 @@
       "demand_mw": 7.0817,
       "solver_success": true,
       "feasibility_tolerance": 1e-08,
+      "gradient_tolerance": 1e-06,
       "warnings": [],
       "residual_mva": 5.021133461938279e-12,
       "thermal_mva": 0.0,
@@ -30,7 +40,8 @@
       "offline_generation_mva": 0.0,
       "angle_deg": 0.0,
       "passes": true,
-      "status": "validated"
+      "status": "validated",
+      "solver": "PYPOWER PIPS"
     }
   ]
 }

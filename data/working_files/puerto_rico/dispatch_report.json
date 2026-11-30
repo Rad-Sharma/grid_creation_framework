@@ -11,6 +11,7 @@
       "demand_mw": 2300.0003,
       "solver_success": true,
       "feasibility_tolerance": 1e-08,
+      "gradient_tolerance": 1e-06,
       "warnings": [],
       "residual_mva": 1.3939012206550666e-06,
       "thermal_mva": 0.0,
@@ -20,7 +21,8 @@
       "offline_generation_mva": 0.0,
       "angle_deg": 0.0,
       "passes": true,
-      "status": "validated"
+      "status": "validated",
+      "solver": "PYPOWER PIPS"
     }
   ]
 }
