@@ -1,5 +1,20 @@
 fbus,tbus,r,x,b,rateA,rateB,rateC,ratio,angle,status,angmin,angmax,fbus_name,tbus_name,length_km,voltage_V,osm_id
-1,2,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Salto Substation 1_500kV,Salto Substation 1_150kV,0.0,,transformer
-6,7,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,San Carlos Substation_500kV,San Carlos Substation_150kV,0.0,,transformer
-9,10,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Montevideo Substation 2_500kV,Montevideo Substation 2_150kV,0.0,,transformer
-28,29,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Soriano Substation_500kV,Soriano Substation_150kV,0.0,,transformer
+1,2,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Salto Substation 1_500kV,Salto Substation 1_150kV,0.0,,transformer
+5,6,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,San Carlos Substation 1_500kV,San Carlos Substation 1_150kV,0.0,,transformer
+8,9,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,La Paz Substation 1_500kV,La Paz Substation 1_150kV,0.0,,transformer
+25,26,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Young Substation 1_500kV,Young Substation 1_150kV,0.0,,transformer
+9,183,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,La Paz Substation 1_150kV,La Paz Substation 1_500kV,0.0,150000;500000,way/180076104
+10,184,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,La Paz Substation 2_150kV,La Paz Substation 2_500kV,0.0,150000;500000,way/180076126
+11,185,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Paso de Carrasco Substation 1_150kV,Paso de Carrasco Substation 1_500kV,0.0,150000;500000,way/180076128
+24,186,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,San Javier Substation_150kV,San Javier Substation_500kV,0.0,150000;500000,way/190845501
+38,187,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Convertidor Rivera_150kV,Convertidor Rivera_230kV,0.0,150000;230000,way/204496579
+41,188,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Estación de Transmisión de Punta del Tigre_150kV,Estación de Transmisión de Punta del Tigre_500kV,0.0,150000;500000,way/224812646
+58,189,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Melo HVDC_150kV,Melo HVDC_500kV,0.0,150000;500000,way/376921907
+73,190,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Libertad Substation 1_150kV,Libertad Substation 1_500kV,0.0,150000;500000,way/534542024
+74,191,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación Francisco Veira_150kV,Subestación Francisco Veira_500kV,0.0,150000;500000,way/534551365
+83,192,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Paysandu Substation 1_132kV,Paysandu Substation 1_150kV,0.0,132000;150000,way/585751341
+89,193,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Trinidad Substation 1_150kV,Trinidad Substation 1_500kV,0.0,150000;500000,way/626917784
+107,194,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Delta del Tigre Substation_150kV,Delta del Tigre Substation_500kV,0.0,150000;500000,way/667700060
+113,195,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Salto Substation 6_132kV,Salto Substation 6_150kV,0.0,132000;150000,way/1017382776
+118,196,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Young Substation 5_150kV,Young Substation 5_500kV,0.0,150000;500000,way/1025884702
+158,197,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Reductora UTE_150kV,Reductora UTE_500kV,0.0,150000;500000,way/1432335935

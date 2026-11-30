@@ -121,7 +121,7 @@ settings change modelling behaviour and should normally be left alone:
 
 | Setting | Default | Effect |
 |---|---|---|
-| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island (Kenya drops from 143 branches to 134). |
+| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island (Kenya drops from 169 branches to 150). |
 | `FUEL_COST_BASIS` | `"us"` | Table IV. `"us"` uses the Table V coefficients unchanged. `"global"` rescales each curve by that fuel's global/US price ratio (see Step 7). |
 
 ---
@@ -336,7 +336,8 @@ straight away, in the same stage.
 
 **Joining separate networks.** After the endpoint pass, POST-PROCESSING 3 adds a
 line between two separate networks only when the gap is a voltage-compatible hop
-of at most 50 km. It repeats until the grid is one network or no gap qualifies.
+of at most `AUTO_CONNECT_KM` (`config.py`, default 50 km). It repeats until the
+grid is one network or no gap qualifies.
 Wider gaps, and gaps between different voltages, are left and reported, and
 `check_topology.py` flags them. For a region that really is islanded, set
 `EXPECT_CONNECTED_GRID = False` in `config.py`; this step is then skipped in both
@@ -367,8 +368,11 @@ than applying it.
 The thresholds are named at the top of `resolve_unmatched.py` (`AUTO_*`).
 Tested on fresh Step 2 output for Uruguay, Kenya, Taiwan and Colombia: every
 case came out with no self-loops and no voltage-incompatible endpoints. Uruguay
-and Taiwan came out as one network each; Kenya kept three gaps and Colombia
-seven, all wider than 50 km or between different voltages.
+and Taiwan came out as one network each; at 50 km Kenya kept three gaps and
+Colombia seven, all wider than that or between different voltages, and some of
+the networks left over carried load but no generation. The cases in
+`matpower_files/` were built with `AUTO_CONNECT_KM = 200` for those two
+regions, which bridges every voltage-compatible gap they have.
 
 ---
 

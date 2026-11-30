@@ -1,0 +1,476 @@
+{
+  "region": "puerto_rico",
+  "mode": "automatic",
+  "recorded_at": "2026-11-30T03:41:04.892577+00:00",
+  "answers": [
+    {
+      "prompt": "Line 1/10 tbus:",
+      "answer": "merge 8",
+      "context": {
+        "osm_id": "way/157600960",
+        "endpoint": "tbus",
+        "lon": -66.2302917,
+        "lat": 17.9961842
+      },
+      "rule": "continues",
+      "reason": "into line 8 (way/157600965)"
+    },
+    {
+      "prompt": "Choice (A/B):",
+      "answer": "B",
+      "context": null,
+      "rule": "continues",
+      "reason": "into line 8 (way/157600965)"
+    },
+    {
+      "prompt": "Line 2/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22168095+way/22169893+way/22170094+way/22170973",
+        "endpoint": "tbus",
+        "lon": -66.588057,
+        "lat": 18.22332
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 3/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/535068068",
+        "endpoint": "tbus",
+        "lon": -66.3926205,
+        "lat": 18.3432984
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 4/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/529223928",
+        "endpoint": "tbus",
+        "lon": -66.2389675,
+        "lat": 17.9835268
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 5/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/535337617",
+        "endpoint": "tbus",
+        "lon": -66.409282,
+        "lat": 18.328533
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 6/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/536578643",
+        "endpoint": "tbus",
+        "lon": -66.4100119,
+        "lat": 18.3017822
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 7/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/536640150",
+        "endpoint": "tbus",
+        "lon": -66.4065707,
+        "lat": 18.3177151
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 9/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22168044",
+        "endpoint": "tbus",
+        "lon": -66.571605,
+        "lat": 18.265244
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 10/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22085312",
+        "endpoint": "tbus",
+        "lon": -66.7455706,
+        "lat": 18.1825965
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 2/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22168095+way/22169893+way/22170094+way/22170973",
+        "endpoint": "tbus",
+        "lon": -66.588057,
+        "lat": 18.22332
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 3/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/535068068",
+        "endpoint": "tbus",
+        "lon": -66.3926205,
+        "lat": 18.3432984
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 4/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/529223928",
+        "endpoint": "tbus",
+        "lon": -66.2389675,
+        "lat": 17.9835268
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 5/10 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/535337617",
+        "endpoint": "tbus",
+        "lon": -66.409282,
+        "lat": 18.328533
+      },
+      "rule": "self-loop",
+      "reason": "ends 1.23 km from its own other end, bus 107"
+    },
+    {
+      "prompt": "Line 6/10 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/536578643",
+        "endpoint": "tbus",
+        "lon": -66.4100119,
+        "lat": 18.3017822
+      },
+      "rule": "self-loop",
+      "reason": "ends 1.75 km from its own other end, bus 107"
+    },
+    {
+      "prompt": "Line 7/10 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/536640150",
+        "endpoint": "tbus",
+        "lon": -66.4065707,
+        "lat": 18.3177151
+      },
+      "rule": "self-loop",
+      "reason": "ends 0.13 km from its own other end, bus 107"
+    },
+    {
+      "prompt": "Line 9/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22168044",
+        "endpoint": "tbus",
+        "lon": -66.571605,
+        "lat": 18.265244
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 10/10 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/22085312",
+        "endpoint": "tbus",
+        "lon": -66.7455706,
+        "lat": 18.1825965
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 2/10 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/22168095+way/22169893+way/22170094+way/22170973",
+        "endpoint": "tbus",
+        "lon": -66.588057,
+        "lat": 18.22332
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 8.2 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation 18.2233 -66.5881",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 8.2 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "115",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 8.2 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 8.2 km line"
+    },
+    {
+      "prompt": "Line 3/10 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/535068068",
+        "endpoint": "tbus",
+        "lon": -66.3926205,
+        "lat": 18.3432984
+      },
+      "rule": "stub",
+      "reason": "0.14 km dead end, shorter than 2 km"
+    },
+    {
+      "prompt": "Line 4/10 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/529223928",
+        "endpoint": "tbus",
+        "lon": -66.2389675,
+        "lat": 17.9835268
+      },
+      "rule": "stub",
+      "reason": "0.56 km dead end, shorter than 2 km"
+    },
+    {
+      "prompt": "Line 9/10 tbus:",
+      "answer": "257",
+      "context": {
+        "osm_id": "way/22168044",
+        "endpoint": "tbus",
+        "lon": -66.571605,
+        "lat": 18.265244
+      },
+      "rule": "nearest substation",
+      "reason": "bus 257 Inferred substation 18.2233 -66.5881 (115 kV, 4.95 km)"
+    },
+    {
+      "prompt": "Line 10/10 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/22085312",
+        "endpoint": "tbus",
+        "lon": -66.7455706,
+        "lat": 18.1825965
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.7 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation 18.1826 -66.7456",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.7 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "115",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.7 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.7 km line"
+    },
+    {
+      "prompt": "Add a 230 kV line to join the 5-bus network \u2014 bus 143 (Mayagueez Substation 2) to bus 122 (Subestaci\u00f3n Mayag\u00fcez Pueblo), 2.87 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 5,
+        "fbus": 143,
+        "tbus": 122,
+        "gap_km": 2.866,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "5-bus network, 2.87 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 3-bus network \u2014 bus 152 (Vega Baja Substation 2) to bus 151 (Tierras Nuevas Poniente Substation), 7.17 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 3,
+        "fbus": 152,
+        "tbus": 151,
+        "gap_km": 7.166,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "3-bus network, 7.17 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 35 (Subestaci\u00f3n Parques y Recreos) to bus 33 (Subestaci\u00f3n Viaducto II), 2.15 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 35,
+        "tbus": 33,
+        "gap_km": 2.149,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 2.15 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 137 (Guaynabo Substation 2) to bus 81 (Subestaci\u00f3n Centro M\u00e9dico), 1.42 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 137,
+        "tbus": 81,
+        "gap_km": 1.422,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 1.42 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 103 (Subestaci\u00f3n R\u00edo Grande Pueblo) to bus 113 (Subestaci\u00f3n R\u00edo Grande Estates), 4.30 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 103,
+        "tbus": 113,
+        "gap_km": 4.303,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 4.30 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 124 (Trujillo Alto Substation 4) to bus 125 (Trujillo Alto Substation 5), 1.00 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 124,
+        "tbus": 125,
+        "gap_km": 0.996,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 1.00 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 145 (Maricao Substation 2) to bus 146 (Yauco Substation_115kV), 14.91 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 145,
+        "tbus": 146,
+        "gap_km": 14.907,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 14.91 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 171 (Maricao Substation 3) to bus 145 (Maricao Substation 2), 11.11 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 171,
+        "tbus": 145,
+        "gap_km": 11.108,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 11.11 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 89 (Caguas Substation 2) to bus 149 (Caguas Substation 5), 3.71 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 89,
+        "tbus": 149,
+        "gap_km": 3.713,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 3.71 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 102 (Subestaci\u00f3n Puerto Nuevo) to bus 105 (Subestaci\u00f3n San Fernando), 0.98 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 102,
+        "tbus": 105,
+        "gap_km": 0.976,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 0.98 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 174 (Inferred substation 18.1826 -66.7456) to bus 77 (Lares Substation), 10.98 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 174,
+        "tbus": 77,
+        "gap_km": 10.977,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 10.98 km hop"
+    },
+    {
+      "prompt": "Add a 115 kV line to join the 2-bus network \u2014 bus 169 (Isabela Substation 2) to bus 168 (Mora Substation_115kV), 1.92 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 169,
+        "tbus": 168,
+        "gap_km": 1.917,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 1.92 km hop"
+    }
+  ]
+}

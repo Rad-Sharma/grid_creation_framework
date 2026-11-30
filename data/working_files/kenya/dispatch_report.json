@@ -1,0 +1,36 @@
+{
+  "case_sha256": "a36da741f0394af9dd74b4b70f02f95156c41e2ab8ad3d98ae13c089d6e0a748",
+  "full_case_validated": false,
+  "equipment_relaxed": false,
+  "load_reduced": false,
+  "limitation": "Timeout or solver failure is not an infeasibility proof; feasibility is not geographic accuracy",
+  "islands": [
+    {
+      "component": 0,
+      "buses": 139,
+      "demand_mw": 2234.8284,
+      "solver_success": false,
+      "feasibility_tolerance": 1e-06,
+      "warnings": [],
+      "passes": false,
+      "status": "solver_or_validation_failed"
+    },
+    {
+      "component": 1,
+      "buses": 2,
+      "demand_mw": 7.0817,
+      "solver_success": true,
+      "feasibility_tolerance": 1e-08,
+      "warnings": [],
+      "residual_mva": 5.021133461938279e-12,
+      "thermal_mva": 0.0,
+      "voltage_pu": 0.0,
+      "pg_mw": 0.0,
+      "qg_mvar": 0.0,
+      "offline_generation_mva": 0.0,
+      "angle_deg": 0.0,
+      "passes": true,
+      "status": "validated"
+    }
+  ]
+}

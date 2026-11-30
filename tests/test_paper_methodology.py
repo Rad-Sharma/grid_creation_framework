@@ -37,18 +37,18 @@ def _case_counts(path):
 # ---------------------------------------------------------------- Table VII
 
 def test_kenya_case_counts():
-    """The Kenya case has 92 buses, 75 generators and 143 branches."""
+    """The Kenya case has 141 buses, 75 generators and 169 branches."""
     case = ROOT / 'data/working_files/kenya/kenya_synthetic_grid.m'
     if not case.exists():
         pytest.skip('Kenya case not present in this checkout')
     counts = _case_counts(case)
-    assert (counts['bus'], counts['gen'], counts['branch']) == (92, 75, 143)
+    assert (counts['bus'], counts['gen'], counts['branch']) == (141, 75, 169)
 
 
 def test_kenya_branch_count_requires_the_voltage_tier_transformers():
-    """143 branches = 134 resolved lines + 9 intra-substation transformers.
+    """169 branches = 150 resolved lines + 19 intra-substation transformers.
 
-    Disabling INFER_TRANSFORMERS_FROM_VOLTAGE silently drops the 9 transformers
+    Disabling INFER_TRANSFORMERS_FROM_VOLTAGE silently drops the 19 transformers
     and changes the Kenya case's branch count, so the two files are pinned together.
     """
     work = ROOT / 'data/working_files/kenya'
@@ -56,8 +56,8 @@ def test_kenya_branch_count_requires_the_voltage_tier_transformers():
         pytest.skip('Kenya working files not present in this checkout')
     lines = len(pd.read_csv(work / 'matpower_kenya_lines_resolved.csv'))
     transformers = len(pd.read_csv(work / 'transformer_pairs_kenya.csv'))
-    assert (lines, transformers) == (134, 9)
-    assert lines + transformers == 143
+    assert (lines, transformers) == (150, 19)
+    assert lines + transformers == 169
 
 
 # ------------------------------------------------- Sec. III.B substations
