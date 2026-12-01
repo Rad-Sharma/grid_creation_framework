@@ -1,0 +1,860 @@
+{
+  "region": "kenya",
+  "mode": "automatic",
+  "recorded_at": "2026-11-30T14:40:03.047848+00:00",
+  "answers": [
+    {
+      "prompt": "Line 1/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/579310350",
+        "endpoint": "tbus",
+        "lon": 34.7052277,
+        "lat": 0.4590628
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 2/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/579310362",
+        "endpoint": "fbus",
+        "lon": 34.1178756,
+        "lat": 0.6373533
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 3/35 fbus:",
+      "answer": "tap",
+      "context": {
+        "osm_id": "way/578920149",
+        "endpoint": "fbus",
+        "lon": 37.1265314,
+        "lat": -1.1636336
+      },
+      "rule": "tee",
+      "reason": "on way/180021152+way/457973269 (0.00 km)"
+    },
+    {
+      "prompt": "Line 4/35 tbus:",
+      "answer": "merge 34",
+      "context": {
+        "osm_id": "way/304014426",
+        "endpoint": "tbus",
+        "lon": 35.2947453,
+        "lat": 0.2193984
+      },
+      "rule": "continues",
+      "reason": "into line 34 (way/180998872|way/180998874+way/180999915|way/180999916)"
+    },
+    {
+      "prompt": "Choice (A/B):",
+      "answer": "B",
+      "context": null,
+      "rule": "continues",
+      "reason": "into line 34 (way/180998872|way/180998874+way/180999915|way/180999916)"
+    },
+    {
+      "prompt": "Line 4/35 tbus:",
+      "answer": "tap",
+      "context": {
+        "osm_id": "way/304014426",
+        "endpoint": "tbus",
+        "lon": 35.2959418,
+        "lat": 0.2188437
+      },
+      "rule": "tee",
+      "reason": "on way/180998542+way/181000286 (0.02 km)"
+    },
+    {
+      "prompt": "Line 5/35 fbus:",
+      "answer": "merge 16",
+      "context": {
+        "osm_id": "way/181000287",
+        "endpoint": "fbus",
+        "lon": 35.2942295,
+        "lat": 0.2199554
+      },
+      "rule": "continues",
+      "reason": "into line 16 (way/1115552102)"
+    },
+    {
+      "prompt": "Choice (A/B):",
+      "answer": "B",
+      "context": null,
+      "rule": "continues",
+      "reason": "into line 16 (way/1115552102)"
+    },
+    {
+      "prompt": "Line 6/35 fbus:",
+      "answer": "merge 27",
+      "context": {
+        "osm_id": "way/563813240",
+        "endpoint": "fbus",
+        "lon": 36.8987846,
+        "lat": 2.1984426
+      },
+      "rule": "continues",
+      "reason": "into line 27 (way/665668831+way/846589474)"
+    },
+    {
+      "prompt": "Choice (A/B):",
+      "answer": "B",
+      "context": null,
+      "rule": "continues",
+      "reason": "into line 27 (way/665668831+way/846589474)"
+    },
+    {
+      "prompt": "Line 7/35 tbus:",
+      "answer": "tap",
+      "context": {
+        "osm_id": "way/578920152",
+        "endpoint": "tbus",
+        "lon": 37.5917975,
+        "lat": -0.8565512
+      },
+      "rule": "tee",
+      "reason": "on way/579310398+way/220541897 (0.00 km)"
+    },
+    {
+      "prompt": "Line 8/35 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/678141819|way/678141820|way/678141821",
+        "endpoint": "tbus",
+        "lon": 36.3558062,
+        "lat": -1.0645903
+      },
+      "rule": "junction",
+      "reason": "2 line ends meet here"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Junction -1.0646 36.3558",
+      "context": null,
+      "rule": "junction",
+      "reason": "2 line ends meet here"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "220",
+      "context": null,
+      "rule": "junction",
+      "reason": "2 line ends meet here"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "junction",
+      "reason": "2 line ends meet here"
+    },
+    {
+      "prompt": "Line 9/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/579310364|way/669513701",
+        "endpoint": "tbus",
+        "lon": 35.3569852,
+        "lat": 1.9121311
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 10/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1136166878",
+        "endpoint": "fbus",
+        "lon": 34.8506217,
+        "lat": 3.7324484
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 12/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1203087332",
+        "endpoint": "fbus",
+        "lon": 34.7551511,
+        "lat": 3.7402708
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 14/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/955378095",
+        "endpoint": "fbus",
+        "lon": 39.7438929,
+        "lat": -3.6243046
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 15/35 tbus:",
+      "answer": "254",
+      "context": {
+        "osm_id": "way/678141822",
+        "endpoint": "tbus",
+        "lon": 36.3558135,
+        "lat": -1.0650201
+      },
+      "rule": "at substation",
+      "reason": "bus 254 Junction -1.0646 36.3558 (220 kV, 0.05 km)"
+    },
+    {
+      "prompt": "Line 17/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1016604844",
+        "endpoint": "tbus",
+        "lon": 35.2956564,
+        "lat": 0.2206781
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 18/35 tbus:",
+      "answer": "tap",
+      "context": {
+        "osm_id": "way/1141854127",
+        "endpoint": "tbus",
+        "lon": 35.368166,
+        "lat": 0.4051738
+      },
+      "rule": "tee",
+      "reason": "on way/181000287+way/1115552102 (0.03 km)"
+    },
+    {
+      "prompt": "Line 19/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1138329786",
+        "endpoint": "fbus",
+        "lon": 36.5771239,
+        "lat": -3.4179789
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 20/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1210716935",
+        "endpoint": "fbus",
+        "lon": 34.7399123,
+        "lat": 3.7529759
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 22/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275426576",
+        "endpoint": "fbus",
+        "lon": 40.0531213,
+        "lat": -2.0602074
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 23/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275426576",
+        "endpoint": "tbus",
+        "lon": 40.0581736,
+        "lat": -1.9184788
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 24/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275425759",
+        "endpoint": "tbus",
+        "lon": 40.0554913,
+        "lat": -2.1881894
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 25/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1213160871",
+        "endpoint": "fbus",
+        "lon": 34.8377845,
+        "lat": 3.7516199
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 28/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/803479166+way/803479168",
+        "endpoint": "tbus",
+        "lon": 40.8716,
+        "lat": -2.2618078
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 29/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1136175537+way/1136177228",
+        "endpoint": "fbus",
+        "lon": 34.8519327,
+        "lat": 3.7304829
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 31/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1136166879+way/1136175538",
+        "endpoint": "fbus",
+        "lon": 34.8513534,
+        "lat": 3.7306708
+      },
+      "rule": "self-loop",
+      "reason": "both open ends of the line are at one point"
+    },
+    {
+      "prompt": "Line 35/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/797700141+way/832179801+way/1329193191+way/1080627698",
+        "endpoint": "fbus",
+        "lon": 37.7206618,
+        "lat": 6.9047086
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 2"
+    },
+    {
+      "prompt": "Line 1/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/579310350",
+        "endpoint": "tbus",
+        "lon": 34.7052277,
+        "lat": 0.4590628
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 2/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/579310362",
+        "endpoint": "fbus",
+        "lon": 34.1178756,
+        "lat": 0.6373533
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 9/35 tbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/579310364|way/669513701",
+        "endpoint": "tbus",
+        "lon": 35.3569852,
+        "lat": 1.9121311
+      },
+      "rule": "self-loop",
+      "reason": "ends 0.03 km from its own other end, bus 23"
+    },
+    {
+      "prompt": "Line 14/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/955378095",
+        "endpoint": "fbus",
+        "lon": 39.7438929,
+        "lat": -3.6243046
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 17/35 tbus:",
+      "answer": "252",
+      "context": {
+        "osm_id": "way/1016604844",
+        "endpoint": "tbus",
+        "lon": 35.2956564,
+        "lat": 0.2206781
+      },
+      "rule": "other-voltage substation",
+      "reason": "bus 252 Junction 0.2189 35.2957 (132 kV, 0.20 km)"
+    },
+    {
+      "prompt": "Assign anyway? (y/N):",
+      "answer": "y",
+      "context": null,
+      "rule": "other-voltage substation",
+      "reason": "bus 252 Junction 0.2189 35.2957 (132 kV, 0.20 km)"
+    },
+    {
+      "prompt": "Line 19/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1138329786",
+        "endpoint": "fbus",
+        "lon": 36.5771239,
+        "lat": -3.4179789
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 22/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275426576",
+        "endpoint": "fbus",
+        "lon": 40.0531213,
+        "lat": -2.0602074
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 23/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275426576",
+        "endpoint": "tbus",
+        "lon": 40.0581736,
+        "lat": -1.9184788
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 24/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/1275425759",
+        "endpoint": "tbus",
+        "lon": 40.0554913,
+        "lat": -2.1881894
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 28/35 tbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/803479166+way/803479168",
+        "endpoint": "tbus",
+        "lon": 40.8716,
+        "lat": -2.2618078
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 35/35 fbus:",
+      "answer": "skip",
+      "context": {
+        "osm_id": "way/797700141+way/832179801+way/1329193191+way/1080627698",
+        "endpoint": "fbus",
+        "lon": 37.7206618,
+        "lat": 6.9047086
+      },
+      "rule": "deferred",
+      "reason": "revisited in stage 3"
+    },
+    {
+      "prompt": "Line 1/35 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/579310350",
+        "endpoint": "tbus",
+        "lon": 34.7052277,
+        "lat": 0.4590628
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 26.3 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation 0.4591 34.7052",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 26.3 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "220",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 26.3 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 26.3 km line"
+    },
+    {
+      "prompt": "Line 2/35 fbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/579310362",
+        "endpoint": "fbus",
+        "lon": 34.1178756,
+        "lat": 0.6373533
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 71.5 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation 0.6374 34.1179",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 71.5 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "132",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 71.5 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 71.5 km line"
+    },
+    {
+      "prompt": "Line 14/35 fbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/955378095",
+        "endpoint": "fbus",
+        "lon": 39.7438929,
+        "lat": -3.6243046
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.1 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation -3.6243 39.7439",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.1 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "132",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.1 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 4.1 km line"
+    },
+    {
+      "prompt": "Line 19/35 fbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/1138329786",
+        "endpoint": "fbus",
+        "lon": 36.5771239,
+        "lat": -3.4179789
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 208.0 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation -3.4180 36.5771",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 208.0 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "400",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 208.0 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 208.0 km line"
+    },
+    {
+      "prompt": "Line 22/35 fbus:",
+      "answer": "delete",
+      "context": {
+        "osm_id": "way/1275426576",
+        "endpoint": "fbus",
+        "lon": 40.0531213,
+        "lat": -2.0602074
+      },
+      "rule": "fragment",
+      "reason": "no connection at either end"
+    },
+    {
+      "prompt": "Line 24/35 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/1275425759",
+        "endpoint": "tbus",
+        "lon": 40.0554913,
+        "lat": -2.1881894
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 17.2 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation -2.1882 40.0555",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 17.2 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "220",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 17.2 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 17.2 km line"
+    },
+    {
+      "prompt": "Line 28/35 tbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/803479166+way/803479168",
+        "endpoint": "tbus",
+        "lon": 40.8716,
+        "lat": -2.2618078
+      },
+      "rule": "inferred substation",
+      "reason": "dead end of a 3.9 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation -2.2618 40.8716",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 3.9 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "132",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 3.9 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "dead end of a 3.9 km line"
+    },
+    {
+      "prompt": "Line 35/35 fbus:",
+      "answer": "new",
+      "context": {
+        "osm_id": "way/797700141+way/832179801+way/1329193191+way/1080627698",
+        "endpoint": "fbus",
+        "lon": 37.7206618,
+        "lat": 6.9047086
+      },
+      "rule": "inferred substation",
+      "reason": "cross-border dead end of a 1059.4 km line"
+    },
+    {
+      "prompt": "New substation name:",
+      "answer": "Inferred substation 6.9047 37.7207",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "cross-border dead end of a 1059.4 km line"
+    },
+    {
+      "prompt": "Primary voltage (kV, e.g. 161):",
+      "answer": "500",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "cross-border dead end of a 1059.4 km line"
+    },
+    {
+      "prompt": "Secondary voltage (kV), or Enter for none:",
+      "answer": "",
+      "context": null,
+      "rule": "inferred substation",
+      "reason": "cross-border dead end of a 1059.4 km line"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 4-bus network \u2014 bus 106 (Makueni Substation 3) to bus 23 (Makueni Substation 1), 26.81 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 4,
+        "fbus": 106,
+        "tbus": 23,
+        "gap_km": 26.813,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "4-bus network, 26.81 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 96 (Pumwani Substation 10) to bus 5 (Pumwani Substation 1_132kV), 2.09 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 96,
+        "tbus": 5,
+        "gap_km": 2.089,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 2.09 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 66 (Chuka Substation 2) to bus 15 (Mwingi Substation_132kV), 34.53 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 66,
+        "tbus": 15,
+        "gap_km": 34.528,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 34.53 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 130 (Inferred substation -2.2618 40.8716) to bus 7 (Kilifi), 188.88 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 130,
+        "tbus": 7,
+        "gap_km": 188.879,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 188.88 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 74 (Thika Substation 1) to bus 22 (132 kV Mang'u Substation_132kV), 6.06 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 74,
+        "tbus": 22,
+        "gap_km": 6.059,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 6.06 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 117 (Embu Substation 4) to bus 111 (Chuka Substation 4), 28.41 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 117,
+        "tbus": 111,
+        "gap_km": 28.412,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 28.41 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 119 (Nanyuki Substation 3) to bus 118 (Nanyuki Substation 2), 8.15 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 119,
+        "tbus": 118,
+        "gap_km": 8.149,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 8.15 km hop"
+    },
+    {
+      "prompt": "Add a 220 kV line to join the 2-bus network \u2014 bus 125 (Inferred substation 0.4591 34.7052) to bus 83 (Kibos Substation (KETRACO)_220kV), 56.08 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 125,
+        "tbus": 83,
+        "gap_km": 56.081,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 56.08 km hop"
+    },
+    {
+      "prompt": "Add a 132 kV line to join the 2-bus network \u2014 bus 113 (Mariakani Substation 4) to bus 6 (Mariakani_132kV), 11.52 km?  (y / skip):",
+      "answer": "y",
+      "context": {
+        "island_buses": 2,
+        "fbus": 113,
+        "tbus": 6,
+        "gap_km": 11.523,
+        "voltage_compatible": true
+      },
+      "rule": "join networks",
+      "reason": "2-bus network, 11.52 km hop"
+    }
+  ]
+}

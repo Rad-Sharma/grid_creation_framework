@@ -33,13 +33,14 @@ def island_case(case, labels, label):
     return sub, ids, np.flatnonzero(bm), np.flatnonzero(gm)
 
 
-def write_case(case,path,label):
+def write_case(case,path,label,digits=15):
+    """Write a MATPOWER case file. digits=17 round-trips every double exactly."""
     validate_case(case)
     with path.open('w',encoding='utf-8') as out:
         out.write(f'function mpc = {path.stem}\n% {label}\n% Synthetic case; consult accompanying provenance and validation reports.\n')
-        out.write(f"mpc.version = '2';\nmpc.baseMVA = {float(case['baseMVA']):.15g};\n")
+        out.write(f"mpc.version = '2';\nmpc.baseMVA = {float(case['baseMVA']):.{digits}g};\n")
         for key in ('bus','gen','branch','gencost'):
             out.write(f'mpc.{key} = [\n')
-            np.savetxt(out,case[key],fmt='%.15g',delimiter='\t',newline=';\n')
+            np.savetxt(out,case[key],fmt=f'%.{digits}g',delimiter='\t',newline=';\n')
             out.write('];\n')
         out.write('end\n')

@@ -1,0 +1,28 @@
+{
+  "case_sha256": "af0b3481bb68c07c3d239101491f7d4e7a15b56bdf0d3caaf6115d6470e53441",
+  "full_case_validated": true,
+  "equipment_relaxed": false,
+  "load_reduced": false,
+  "limitation": "Timeout or solver failure is not an infeasibility proof; feasibility is not geographic accuracy",
+  "islands": [
+    {
+      "component": 0,
+      "buses": 208,
+      "demand_mw": 2300.0003,
+      "solver_success": true,
+      "feasibility_tolerance": 1e-08,
+      "gradient_tolerance": 1e-06,
+      "warnings": [],
+      "residual_mva": 1.3939012206550666e-06,
+      "thermal_mva": 0.0,
+      "voltage_pu": 0.0,
+      "pg_mw": 0.0,
+      "qg_mvar": 0.0,
+      "offline_generation_mva": 0.0,
+      "angle_deg": 0.0,
+      "passes": true,
+      "status": "validated",
+      "solver": "PYPOWER PIPS"
+    }
+  ]
+}

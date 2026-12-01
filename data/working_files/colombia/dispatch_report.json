@@ -1,0 +1,64 @@
+{
+  "case_sha256": "8136aefe9e3ebf01cfcfeccf527402e738d2f0b70d4bb486837152001e209075",
+  "full_case_validated": true,
+  "equipment_relaxed": false,
+  "load_reduced": false,
+  "limitation": "Timeout or solver failure is not an infeasibility proof; feasibility is not geographic accuracy",
+  "islands": [
+    {
+      "component": 0,
+      "buses": 541,
+      "demand_mw": 9095.7968,
+      "pypower": {
+        "passes": false,
+        "status": "timeout"
+      },
+      "matpower": {
+        "mips": {
+          "converged": false
+        },
+        "fmincon": {
+          "converged": true,
+          "feasibility_tolerance": 1e-08,
+          "residual_mva": 3.953841189887126e-06,
+          "thermal_mva": 2.7899318411073182e-08,
+          "voltage_pu": 0.0,
+          "pg_mw": 0.0,
+          "qg_mvar": 0.0,
+          "offline_generation_mva": 0.0,
+          "angle_deg": 0.0,
+          "passes": true
+        }
+      },
+      "residual_mva": 3.953841189887126e-06,
+      "thermal_mva": 2.7899318411073182e-08,
+      "voltage_pu": 0.0,
+      "pg_mw": 0.0,
+      "qg_mvar": 0.0,
+      "offline_generation_mva": 0.0,
+      "angle_deg": 0.0,
+      "passes": true,
+      "status": "validated",
+      "solver": "MATPOWER 8.1 FMINCON"
+    },
+    {
+      "component": 1,
+      "buses": 2,
+      "demand_mw": 4.2024,
+      "solver_success": true,
+      "feasibility_tolerance": 1e-08,
+      "gradient_tolerance": 1e-06,
+      "warnings": [],
+      "residual_mva": 2.112349546070343e-07,
+      "thermal_mva": 0.0,
+      "voltage_pu": 0.0,
+      "pg_mw": 0.0,
+      "qg_mvar": 0.0,
+      "offline_generation_mva": 0.0,
+      "angle_deg": 0.0,
+      "passes": true,
+      "status": "validated",
+      "solver": "PYPOWER PIPS"
+    }
+  ]
+}

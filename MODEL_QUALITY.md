@@ -169,6 +169,32 @@ Output folders must be empty. Each island is solved with PYPOWER's sparse AC OPF
 fixed demand, generator P/Q bounds, bus-specific voltage limits, thermal and angle
 limits. No Q expansion, shunt additions, or load-scaling search is performed.
 The dispatch workflow does not use load-scaling or expanded reactive limits.
+When PIPS fails at every feasibility tolerance, each island is tried again with
+its stationarity tolerance loosened from 1e-6 to 1e-5, which a degenerate optimum
+can need. `dispatch_report.json` records the feasibility and gradient tolerances
+of every solve.
+
+PIPS still fails on some cases that are feasible: on the rebuilt Colombia case it
+stalls about 1 MVA out of balance, although the case's own operating point meets
+every limit. With MATLAB and [MATPOWER](https://matpower.org) installed, islands
+PIPS cannot solve are tried again in MATPOWER, first with MIPS and then with
+fmincon:
+
+```powershell
+.\.venv\Scripts\python.exe create_new_model/constrained_dispatch.py --case BASE.m --output data/ac_dispatch --timeout 120 --matpower C:\path\to\matpower8.1
+```
+
+All such islands go to one MATLAB session (`matpower_dispatch.m`). MATPOWER is
+added to MATLAB's path for that session only, and `--matlab` names the
+executable if `matlab` is not on the PATH. `--matpower-timeout` bounds the whole
+retry, MATLAB start-up included, and defaults to 1800 seconds. A MATPOWER
+solution must pass the same checks as a PYPOWER one; nothing it returns is
+trusted otherwise. fmincon, for one, reports success on Uruguay and Puerto Rico
+with up to 1e-3 MVA unbalanced at its default tolerance, which the check rejects.
+For each island, the report's `solver` names the solver whose solution was
+accepted. An island that went to MATPOWER also keeps the PIPS attempt under
+`pypower` and every MATPOWER attempt under `matpower`. The case files in
+`matpower_files/` were checked with MATPOWER 8.1 in MATLAB R2024b.
 
 Each successful solution is independently checked using sparse nodal power
 balances and both ends of every branch. Only validated islands are exported.
@@ -184,13 +210,12 @@ many islands even while the implementation passes its software tests.
 generation, geographic benchmarking, and operating feasibility. Coverage fractions
 remain unknown until compared with an independent inventory. Fixed-dispatch diagnostics must be reported separately from AC-OPF results.
 
-The numbered country CSV pipeline is the Automate Grid Creation paper's published method and is
-documented in [README.md](README.md); it reproduces the paper's Kenya model
-exactly. It shares normally-open/mixed-circuit filtering, and it creates
-voltage-tier transformers by default because Sec. III.B requires them. It has not
-been rewritten into a breaker-level model.
+The numbered country CSV pipeline implements the Automate Grid Creation method
+and is documented in [README.md](README.md). It shares normally-open/mixed-circuit
+filtering, and it creates voltage-tier transformers by default (Sec. III.B). It
+has not been rewritten into a breaker-level model.
 
 Use this shared regional engine when you need station-section safeguards and
-reviewed equipment evidence, and the numbered pipeline when you need the
-published method. Do not assume either inherits the other's guarantees merely
+reviewed equipment evidence, and the numbered pipeline for the country models it
+builds. Do not assume either inherits the other's guarantees merely
 because their source data is similar.

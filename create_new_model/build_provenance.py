@@ -20,7 +20,7 @@ SETTINGS = (
     "region", "COUNTRY_ISO3", "REGION_BBOX", "SHAPE_FILE_NAME",
     "MIN_TRANSMISSION_VOLTAGE_V", "COUNTRY_DEMAND_MW", "NATIONAL_EXPORT_MW",
     "LOAD_MODEL_METHOD", "INFER_TRANSFORMERS_FROM_VOLTAGE", "FUEL_COST_BASIS",
-    "PLANT_NAME_SEARCH_RADIUS_M",
+    "PLANT_NAME_SEARCH_RADIUS_M", "AUTO_CONNECT_KM",
 )
 
 FILENAME = "build_config.json"
@@ -49,9 +49,12 @@ def file_digest(path):
 
 
 def differences(recorded, current):
-    """Setting names whose recorded value differs from the current one."""
-    return sorted(name for name in set(recorded) | set(current)
-                  if recorded.get(name) != current.get(name))
+    """Setting names whose recorded value differs from the current one.
+
+    A setting the record never captured was added to SETTINGS after that region
+    was started, so the record cannot say what it was; it is not a change.
+    """
+    return sorted(name for name in recorded if recorded[name] != current.get(name))
 
 
 def load(work_dir):

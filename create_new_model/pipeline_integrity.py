@@ -473,12 +473,14 @@ def dispatchability_report(bus, branch, gen):
 
 
 def describe_dispatchability(report):
-    """Render dispatchability_report as advice, or None when nothing is wrong."""
+    """Render dispatchability_report as advice, or None when the case can be dispatched.
+
+    Being in several islands does not stop a dispatch by itself: each island
+    balances on its own and the solvers give each its own reference angle. It
+    stops one when an island has load but no generation, or less capacity than
+    its own demand; describe_fragmentation reports the rest.
+    """
     problems = []
-    if report['islands'] > 1:
-        problems.append(
-            f"{report['islands']} electrical islands (largest holds "
-            f"{report['buses_in_largest']} buses). Each balances separately.")
     if report['islands_without_generation']:
         problems.append(
             f"{report['islands_without_generation']} island(s) carry "
@@ -494,10 +496,21 @@ def describe_dispatchability(report):
             f"{report['total_demand_mw']:.1f} MW.")
     if not problems:
         return None
+    fragmented = describe_fragmentation(report)
+    if fragmented:
+        problems.insert(0, fragmented)
     return ("This case cannot be dispatched as built:\n  - "
             + "\n  - ".join(problems)
             + "\n  Fragmentation usually means endpoints were left unmatched in "
               "Step 3. Re-run the review and assign them instead of skipping.")
+
+
+def describe_fragmentation(report):
+    """Say how many islands the case is in, or None when it is one network."""
+    if report['islands'] <= 1:
+        return None
+    return (f"{report['islands']} electrical islands (largest holds "
+            f"{report['buses_in_largest']} buses). Each balances separately.")
 
 
 def drop_self_loops(branches):

@@ -1,8 +1,73 @@
 fbus,tbus,r,x,b,rateA,rateB,rateC,ratio,angle,status,angmin,angmax,fbus_name,tbus_name,length_km,voltage_V,osm_id
-5,6,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Ocana_500kV,Ocana_230kV,0.0,,transformer
-23,24,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Cerromatoso_500kV,Cerromatoso_230kV,0.0,,transformer
-29,30,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Chinú_500kV,Chinú_230kV,0.0,,transformer
-38,39,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,San Marcos_500kV,San Marcos_230kV,0.0,,transformer
-68,69,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Subestación eléctrica Primavera_500kV,Subestación eléctrica Primavera_230kV,0.0,,transformer
-103,104,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Nueva Esperanza_500kV,Nueva Esperanza_230kV,0.0,,transformer
-142,143,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0,0,1,-60,60,Sogamoso_500kV,Sogamoso_230kV,0.0,,transformer
+2,3,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Torca_230kV,Subestación Torca_115kV,0.0,,transformer
+4,5,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,San Mateo_230kV,San Mateo_115kV,0.0,,transformer
+10,11,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Ocana_500kV,Ocana_230kV,0.0,,transformer
+11,12,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Ocana_230kV,Ocana_115kV,0.0,,transformer
+16,17,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Sabanalarga_500kV,Sabanalarga_220kV,0.0,,transformer
+18,19,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Jamondino_230kV,Jamondino_115kV,0.0,,transformer
+24,25,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,SE Bolívar 220 kV_500kV,SE Bolívar 220 kV_220kV,0.0,,transformer
+26,27,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Palos_230kV,Palos_115kV,0.0,,transformer
+28,29,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subcentral Circo_230kV,Subcentral Circo_115kV,0.0,,transformer
+36,37,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Purnio_230kV,Purnio_115kV,0.0,,transformer
+40,41,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Cerromatoso_500kV,Cerromatoso_230kV,0.0,,transformer
+48,49,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Noroeste_230kV,Noroeste_115kV,0.0,,transformer
+53,54,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Chinú_500kV,Chinú_230kV,0.0,,transformer
+62,63,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Mirolindo_230kV,Subestación Mirolindo_115kV,0.0,,transformer
+66,67,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestacion El Copey_500kV,Subestacion El Copey_220kV,0.0,,transformer
+68,69,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Cuestecitas_230kV,Subestación Cuestecitas_220kV,0.0,,transformer
+71,72,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,San Marcos_115kV,San Marcos_230kV,0.0,,transformer
+72,73,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,San Marcos_230kV,San Marcos_115kV,0.0,,transformer
+75,76,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Yumbo_230kV,Yumbo_115kV,0.0,,transformer
+77,78,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Pance_230kV,Pance_115kV,0.0,,transformer
+96,97,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Panamerica_138kV,Panamerica_115kV,0.0,,transformer
+99,100,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Oriente EPM_220kV,Subestación Oriente EPM_115kV,0.0,,transformer
+104,105,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,La Virginia_500kV,La Virginia_220kV,0.0,,transformer
+105,106,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,La Virginia_220kV,La Virginia_115kV,0.0,,transformer
+108,109,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Esmeralda_230kV,Esmeralda_115kV,0.0,,transformer
+119,120,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Junin (Mocoa)_230kV,Junin (Mocoa)_115kV,0.0,,transformer
+125,126,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación eléctrica Primavera_500kV,Subestación eléctrica Primavera_230kV,0.0,,transformer
+148,149,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Tuluní_230kV,Tuluní_115kV,0.0,,transformer
+154,155,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Balsillas_230kV,Subestación Balsillas_115kV,0.0,,transformer
+162,163,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Nueva Esperanza_500kV,Nueva Esperanza_230kV,0.0,,transformer
+163,164,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Nueva Esperanza_230kV,Nueva Esperanza_115kV,0.0,,transformer
+175,176,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,La Guaca_230kV,La Guaca_115kV,0.0,,transformer
+182,183,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación eléctrica San Felipe_230kV,Subestación eléctrica San Felipe_115kV,0.0,,transformer
+184,185,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Betania_230kV,Subestación Betania_115kV,0.0,,transformer
+186,187,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Altamira_230kV,Subestación Altamira_115kV,0.0,,transformer
+218,219,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Bucaramanga_230kV,Subestación Bucaramanga_115kV,0.0,,transformer
+220,221,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Guatiguara_230kV,Guatiguara_115kV,0.0,,transformer
+222,223,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Sogamoso_500kV,Sogamoso_230kV,0.0,,transformer
+226,227,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Paipa_115kV,Paipa_115kV,0.0,,transformer
+230,231,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Cabaña_230kV,Cabaña_115kV,0.0,,transformer
+243,244,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestacion Valledupar_220kV,Subestacion Valledupar_115kV,0.0,,transformer
+266,267,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Eléctrica Palenque_230kV,Subestación Eléctrica Palenque_115kV,0.0,,transformer
+293,294,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Armenia_230kV,Armenia_115kV,0.0,,transformer
+353,354,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Sevilla_230kV,Sevilla_115kV,0.0,,transformer
+356,357,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Subestación Guavio_230kV,Subestación Guavio_115kV,0.0,,transformer
+361,362,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,Barranca_230kV,Barranca_115kV,0.0,,transformer
+369,370,2e-05,0.00158,0.0,1000.0,1000.0,1000.0,0.0,0.0,1,-60.0,60.0,La Hermosa_230kV,La Hermosa_115kV,0.0,,transformer
+11,519,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Ocana_230kV,Ocana_500kV,0.0,230000;500000,way/79165477
+19,520,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Jamondino_115kV,Jamondino_230kV,0.0,115000;230000,way/88743636
+41,521,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Cerromatoso_230kV,Cerromatoso_500kV,0.0,230000;500000,way/187874360
+71,522,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,San Marcos_115kV,San Marcos_500kV,0.0,115000;500000,way/330857322
+114,523,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Barbosa - Antioquia_220kV,Barbosa - Antioquia_230kV,0.0,220000;230000,way/458597529
+152,524,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Cali Substation 1_115kV,Cali Substation 1_230kV,0.0,115000;230000,way/575305101
+158,525,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Cali Substation 2_115kV,Cali Substation 2_230kV,0.0,115000;230000,way/599470781
+169,526,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación eléctrica OCOA_115kV,Subestación eléctrica OCOA_230kV,0.0,115000;230000,way/625866555
+180,527,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación eléctrica Chivor_115kV,Subestación eléctrica Chivor_230kV,0.0,115000;230000,way/633150985
+189,528,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación Urabá_220kV,Subestación Urabá_230kV,0.0,220000;230000,way/642736756
+207,529,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Cota Substation_115kV,Cota Substation_230kV,0.0,115000;230000,way/734593076
+210,530,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Medellin Substation 2_220kV,Medellin Substation 2_230kV,0.0,220000;230000,way/757346345
+226,531,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Paipa_115kV,Paipa_230kV,0.0,115000;230000,way/789179853
+227,532,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Paipa_115kV,Paipa_230kV,0.0,115000;230000,way/789179853
+248,533,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Electrificadora de Santander - Subestación Conucos_115kV,Electrificadora de Santander - Subestación Conucos_230kV,0.0,115000;230000,way/900801312
+252,534,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación Alta Suiza_115kV,Subestación Alta Suiza_230kV,0.0,115000;230000,way/967683846
+253,535,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación Electrica_115kV,Subestación Electrica_230kV,0.0,115000;230000,way/1059418434
+265,536,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Bogota Substation_115kV,Bogota Substation_230kV,0.0,115000;230000,way/1144853835
+282,537,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Ibague Substation 2_115kV,Ibague Substation 2_230kV,0.0,115000;230000,way/1266640307
+295,538,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación eléctrica 2_115kV,Subestación eléctrica 2_230kV,0.0,115000;230000,way/1392157485
+365,539,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Sub Estación Electríca Santamaria_115kV,Sub Estación Electríca Santamaria_230kV,0.0,115000;230000,way/1427966811
+376,540,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Barrancabermeja Substation 3_115kV,Barrancabermeja Substation 3_230kV,0.0,115000;230000,way/1444151242
+392,541,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Subestación La Mesa_230kV,Subestación La Mesa_500kV,0.0,230000;500000,way/1474537685
+393,542,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Itagui Substation_220kV,Itagui Substation_230kV,0.0,220000;230000,way/1504772111
+453,543,2e-05,0.0016,0.0,1000.0,1000.0,1000.0,1.0,0.0,1,-360.0,360.0,Inferred substation 6.3480 -75.0032_220kV,Inferred substation 6.3480 -75.0032_230kV,0.0,220000;230000,

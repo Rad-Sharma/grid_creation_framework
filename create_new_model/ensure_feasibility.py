@@ -3,37 +3,36 @@ ensure_feasibility.py
 
 Attempts DC and AC feasibility relaxations; exports only validated solutions.
 
-DC formulation  (eq:slack_dcopf)
----------------------------------
+DC correction
+-------------
   min  Σ_G C_i(P_Gi) + M Σ_{ij∈L} (P_ij^sl)²
-  s.t. Σ_G P_Gi = Σ_D P_Dj                    [global balance]
+  s.t. DC power balance at every bus
        P_Gi^min ≤ P_Gi ≤ P_Gi^max
        P_ij = baseMVA * (θ_i − θ_j − shift_ij) / (X_ij * tap_ij)
        −P_ij^max − P_ij^sl ≤ P_ij ≤ P_ij^max + P_ij^sl
        P_ij^sl ≥ 0
-  Slack P^sl represents extra line capacity needed for feasibility.
-  Qg = 0 in the DC case.
+  Slack P^sl is the extra line capacity needed for feasibility. It is sized
+  with every load raised by config.DC_LOAD_STRESS, which leaves headroom for
+  peak demand and demand growth; the case is then solved again at its nominal
+  loads under the expanded limits. Qg = 0 in the DC case.
 
-AC formulation  (eq:shunt_acopf)
-----------------------------------
-  min  Σ_g C_g(P_Gg) + M Σ_{i∈B} (B_i^sh)²
-  s.t. θ_ref = 0
-       AC real-power balance at each bus
-       AC reactive-power balance at each bus (with shunt term B_i^sh · V_i²)
-       P_g^min ≤ P_g ≤ P_g^max
-       Q_g^min ≤ Q_g ≤ Q_g^max
-       V_i^min ≤ V_i ≤ V_i^max
-       |S_ij,fr| ≤ S_ij^max,  |S_ij,to| ≤ S_ij^max
-       θ_ij^min ≤ θ_i − θ_j ≤ θ_ij^max
-       B_i^sh,min ≤ B_i^sh ≤ B_i^sh,max
-
-  The quadratic penalty follows Automate Grid Creation equation (5a). It reduces shunt
-  magnitudes but does not directly minimise the number of installed devices.
+AC correction
+-------------
+  min  Σ_g C_g(P_Gg) + M Σ_{i∈B} |Q_i^sh|
+  s.t. AC power balance at every bus, with reactive slack Q_i^sh = B_i^sh V_i²
+       generator, voltage, thermal and angle-difference limits
+       |B_i^sh| ≤ B^sh,max
+  The l1 penalty keeps each slack at zero unless reactive support is needed,
+  which keeps the number of shunts small; a few reweighted rounds (penalty
+  divided by last round's draw) reduce the count further. The thermal limits
+  are those from the DC correction. Only if no shunt schedule can meet them are
+  line ratings raised, as a reported last resort.
 
 Outputs
 -------
   matpower_files/{region}_dc_feasible.m
   matpower_files/{region}_ac_feasible.m
+  matpower_files/{region}_ac_raised_ratings.csv   (only if ratings were raised)
 
 Both files use the MATPOWER Version 2 format. Generator Pg (and Qg for AC)
 are set to the dispatch values obtained from the respective relaxation.
@@ -51,7 +50,7 @@ from power_network import solve_feasibility, check_solution
 
 import config
 from pipeline_integrity import (dispatchability_report,
-                                describe_dispatchability)
+                                describe_dispatchability, describe_fragmentation)
 
 warnings.filterwarnings("ignore")
 
@@ -103,14 +102,42 @@ def load_matpower(path: Path):
     return data
 
 
-def solve_dc_feasibility(data: dict) -> dict:
-    """Return a DC case only after validating every bus balance and limit."""
-    return solve_feasibility(data, ac=False, penalty=M_PENALTY)
+def solve_dc_feasibility(data: dict, load_stress: float = 1.0) -> dict:
+    """Return a DC case only after validating every bus balance and limit.
+
+    load_stress raises every load while the line limits are sized; the
+    pipeline passes config.DC_LOAD_STRESS.
+    """
+    return solve_feasibility(data, ac=False, penalty=M_PENALTY, load_stress=load_stress)
 
 
 def solve_ac_feasibility(data: dict) -> dict:
     """Return an AC case with validated dispatch and shunts in MATPOWER units."""
     return solve_feasibility(data, ac=True, penalty=M_PENALTY, max_bsh=MAX_BSH_PU)
+
+
+def report_raised_ratings(dc: dict, ac: dict, path: Path) -> int:
+    """List the lines whose AC rating exceeds the DC case's, and return how many.
+
+    The AC step keeps the DC correction's limits unless shunts alone cannot
+    meet them, so any line here was raised as the last resort in
+    power_network._relieve_thermal. A file left by an earlier
+    run is removed when nothing was raised, so it cannot describe another case.
+    """
+    before, after = dc['branch'][:, 5], ac['branch'][:, 5]
+    grew = np.flatnonzero(after > before + 1e-6)
+    if not len(grew):
+        path.unlink(missing_ok=True)
+        return 0
+    pd.DataFrame({
+        'branch_row': grew + 1,
+        'fbus': ac['branch'][grew, 0].astype(int),
+        'tbus': ac['branch'][grew, 1].astype(int),
+        'rateA_dc_mva': before[grew],
+        'rateA_ac_mva': after[grew],
+        'increase_mva': after[grew] - before[grew],
+    }).sort_values('increase_mva', ascending=False).to_csv(path, index=False)
+    return len(grew)
 
 
 # ============================================================
@@ -272,22 +299,37 @@ if __name__ == "__main__":
     if advice:
         print()
         raise SystemExit(advice)
+    fragmented = describe_fragmentation(report)
+    if fragmented:
+        print(f"  NOTE: {fragmented} Every island can serve its own load, so the "
+              "case is solved island by island.")
 
     # ── DC feasibility ────────────────────────────────────────
     print("\n" + "=" * 60)
-    print("DC FEASIBILITY  (eq:slack_dcopf)")
+    print("DC FEASIBILITY  (line-limit slack)")
     print("=" * 60)
-    dc_data = solve_dc_feasibility(data)
+    print(f"  Line limits sized with every load raised by "
+          f"{config.DC_LOAD_STRESS - 1:.1%} (DC_LOAD_STRESS = {config.DC_LOAD_STRESS}); "
+          "the case is exported at its nominal loads.")
+    dc_data = solve_dc_feasibility(data, load_stress=config.DC_LOAD_STRESS)
     dc_path = MPOWER_DIR / f"{region}_dc_feasible.m"
     write_matpower(dc_data, dc_path, "DC_feasible")
 
     # ── AC feasibility ────────────────────────────────────────
     print("\n" + "=" * 60)
-    print("AC FEASIBILITY  (eq:shunt_acopf, quadratic shunt penalty)")
+    print("AC FEASIBILITY  (l1 shunt penalty)")
     print("=" * 60)
     ac_data = solve_ac_feasibility(dc_data)   # warm-start from DC solution
     ac_path = MPOWER_DIR / f"{region}_ac_feasible.m"
     write_matpower(ac_data, ac_path, "AC_feasible")
+    added = ac_data['bus'][:, 5] - dc_data['bus'][:, 5]
+    print(f"  Shunts added at {int((np.abs(added) > 1e-4).sum())} of {len(added)} "
+          f"buses, {np.abs(added).sum():.1f} MVAr in total.")
+    raised = report_raised_ratings(dc_data, ac_data,
+                                   MPOWER_DIR / f"{region}_ac_raised_ratings.csv")
+    if raised:
+        print(f"  The AC case raises {raised} line rating(s) above the DC case's; "
+              f"see {region}_ac_raised_ratings.csv.")
 
     print("\n" + "=" * 60)
     print("Done.")

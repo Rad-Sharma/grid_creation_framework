@@ -76,16 +76,14 @@ COUNTRY_CAPACITY_MW = 0
 MIN_TRANSMISSION_VOLTAGE_V = 115000   # Volts (110000 for 110 kV, 69000 for 69 kV, 132000 for UK-style networks)
 
 # Fuel-price basis for the Table V generator cost curves.
-#   "us"     - reproduces the published Table V coefficients (paper default)
+#   "us"     - the Table V coefficients unchanged (default)
 #   "global" - rescales each curve by the Table IV global/US price ratio for its
-#              fuel. The paper never states how to apply the global column,
-#              but reference [48] builds $/h as heat_rate x P x fuel_price and
-#              fits (a, b, c) by least squares, so all three scale exactly with
-#              fuel price. Hydro is excluded (its curve was copied from CCGT
-#              samples and it burns no fuel) and internal combustion is flagged
-#              approximate (built from ERCOT bids, not heat rates); see
-#              SCALING_BASIS in create_cost_curves.py. Results produced with
-#              "global" still depart from the published Table V numbers.
+#              fuel. Reference [48] builds $/h as heat_rate x P x fuel_price
+#              and fits (a, b, c) by least squares, so all three scale exactly
+#              with fuel price. Hydro is excluded (its curve was copied from
+#              CCGT samples and it burns no fuel) and internal combustion is
+#              flagged approximate (built from ERCOT bids, not heat rates); see
+#              SCALING_BASIS in create_cost_curves.py.
 FUEL_COST_BASIS = "us"
 
 # Automate Grid Creation load path. "legacy_ridge" explicitly selects the previous
@@ -110,11 +108,25 @@ SUBSTATION_MERGE_RADIUS_M = 500
 # region that genuinely runs as more than one network.
 EXPECT_CONNECTED_GRID = True
 
+# Longest gap (km) the automatic Step 3 review (resolve_unmatched.py --auto)
+# bridges with a new line to join two separate networks. Only gaps between buses
+# of one voltage are bridged; a longer gap or a voltage change is left for a
+# reviewer. Raise it when an automatic build leaves load in a network with no
+# generation. Lines added this way carry osm_id "review:connect".
+AUTO_CONNECT_KM = 50.0
+
 # Branch angle-difference limit written into every line (MATPOWER angmin/angmax).
 # Eq. (4) does not constrain angle differences and Eq. (5j) does not state a
 # value, so this is a modelling default, not a measured one. A case that needs
 # more than this is telling you a corridor is near its stability limit.
 BRANCH_ANGLE_LIMIT_DEG = 60
+
+# The DC feasibility step sizes the extra line capacity with every positive bus
+# load multiplied by this factor, so the limits it leaves have headroom for peak
+# demand and demand growth; the exported cases keep the nominal loads. It is a
+# modelling choice, so state it wherever results are reported. 1.0 sizes the
+# limits at nominal demand.
+DC_LOAD_STRESS = 1.10
 
 
 # ===========================================================================
@@ -185,6 +197,6 @@ class NNRidge:
 # co-located in one physical switchyard, so the pipeline connects consecutive
 # tiers with a transformer branch (1.6 % impedance on 1000 MVA, X/R = 80).
 # Leaving this False splits the buses but omits the transformer, which strands
-# every upper tier as its own island and does not reproduce the paper's model.
+# every upper tier as its own island.
 # Set False only for a labeled sensitivity experiment against reviewed equipment.
 INFER_TRANSFORMERS_FROM_VOLTAGE = True

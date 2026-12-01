@@ -186,15 +186,12 @@ def map_to_category(primary_source: str, genfuel: str, method: str = "") -> str:
 # ============================================================
 # TABLE IV – FUEL COSTS BY FUEL TYPE ($/MBTU)
 # ============================================================
-# The Automate Grid Creation paper reports a US and a global price for each
-# fuel. The Table V
-# curve coefficients are derived from [48], which prices fuel at the US EIA
-# values, so "us" reproduces Table V exactly and is the default.
+# Table IV gives a US and a global price for each fuel. The Table V curve
+# coefficients are derived from [48], which prices fuel at the US EIA values, so
+# "us" uses them unchanged and is the default.
 #
-# The Automate Grid Creation paper prints the global column but never states
-# how to apply it.
-# Reference [48] (Babaeinejadsarookolaee, "Synthetic Power System, Generator Cost
-# Curves", 2018) does, and it makes the scaling exact rather than a guess for
+# For "global", reference [48] (Babaeinejadsarookolaee, "Synthetic Power System,
+# Generator Cost Curves", 2018) makes the scaling exact rather than a guess for
 # most categories. There, $/h at 40/60/80/100 % of capacity is computed as
 # heat_rate(P) x P x fuel_price, and (a, b, c) is the least-squares solution of
 #
@@ -203,9 +200,6 @@ def map_to_category(primary_source: str, genfuel: str, method: str = "") -> str:
 # Y scales linearly with fuel price and A does not, so (a, b, c) scales exactly
 # linearly with it. Verified against that document's LMS100 sample: 26634 kW x
 # 12689 BTU/kWh x $2.68/MBTU = $905.7297/h, its stated value to four decimals.
-#
-# Selecting "global" still departs from the published Table V numbers and must
-# be reported as such.
 FUEL_COSTS_MBTU = {
     # fuel            US     global
     "coal":         (1.78,   2.90),

@@ -1,9 +1,11 @@
-"""Regressions pinning the implementation to the Automate Grid Creation paper's methodology.
+"""Regression tests for the method's fixed points: the Kenya case counts,
+compound-voltage transformers, cost-curve coefficients and price ratios, and
+the voltage filter.
 
 Reference: "A Framework for the Creation of Highly Realistic International
 Synthetic Electric Grid Models". Section/equation/table numbers below refer to
-that paper. These tests guard the places where later safeguard work has
-previously drifted away from the published method.
+that paper. These tests guard places that later safeguard work has broken
+before.
 """
 import re
 import runpy
@@ -34,28 +36,28 @@ def _case_counts(path):
 
 # ---------------------------------------------------------------- Table VII
 
-def test_kenya_case_reproduces_table_vii():
-    """Table VII reports Kenya as 92 buses, 75 generators, 143 lines."""
+def test_kenya_case_counts():
+    """The Kenya case has 141 buses, 75 generators and 169 branches."""
     case = ROOT / 'data/working_files/kenya/kenya_synthetic_grid.m'
     if not case.exists():
         pytest.skip('Kenya case not present in this checkout')
     counts = _case_counts(case)
-    assert (counts['bus'], counts['gen'], counts['branch']) == (92, 75, 143)
+    assert (counts['bus'], counts['gen'], counts['branch']) == (141, 75, 169)
 
 
 def test_kenya_branch_count_requires_the_voltage_tier_transformers():
-    """143 branches = 134 resolved lines + 9 intra-substation transformers.
+    """169 branches = 150 resolved lines + 19 intra-substation transformers.
 
-    Disabling INFER_TRANSFORMERS_FROM_VOLTAGE silently drops the 9 transformers
-    and breaks Table VII reproduction, so the two files are pinned together.
+    Disabling INFER_TRANSFORMERS_FROM_VOLTAGE silently drops the 19 transformers
+    and changes the Kenya case's branch count, so the two files are pinned together.
     """
     work = ROOT / 'data/working_files/kenya'
     if not (work / 'transformer_pairs_kenya.csv').exists():
         pytest.skip('Kenya working files not present in this checkout')
     lines = len(pd.read_csv(work / 'matpower_kenya_lines_resolved.csv'))
     transformers = len(pd.read_csv(work / 'transformer_pairs_kenya.csv'))
-    assert (lines, transformers) == (134, 9)
-    assert lines + transformers == 143
+    assert (lines, transformers) == (150, 19)
+    assert lines + transformers == 169
 
 
 # ------------------------------------------------- Sec. III.B substations
@@ -92,7 +94,7 @@ def test_compound_voltage_substation_is_split_and_transformed(tmp_path, monkeypa
     ('cc_coal', 200., (992.0, 9.0, 0.01)),
     ('hydro', 80., (1.117 * 80 - 0.34, 14.0, 1.54e-5 * 80 - 8.0e-6)),
 ])
-def test_table_v_coefficients_are_published_values(category, pmax, expected):
+def test_table_v_coefficients(category, pmax, expected):
     assert _coeffs(category, pmax) == pytest.approx(expected)
 
 

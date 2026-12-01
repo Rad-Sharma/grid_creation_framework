@@ -11,8 +11,11 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box, Point
 
+from pypower.case30 import case30
+
 import config
 import create_cost_curves as costs
+import ensure_feasibility as ef
 import paper_features as pf
 import paper_load_model as lm
 import power_network as pn
@@ -28,12 +31,32 @@ def test_line_coefficients_match_equations_3a_to_3d():
     assert review._COEFF == expected
 
 
-def test_ac_relaxation_installs_no_shunt_it_does_not_need():
-    """Section VI-B states the aim as the fewest individual shunt devices.
+def test_dc_limits_are_sized_under_stressed_load_and_exported_at_nominal():
+    """The extra line capacity is sized under stressed load; the case itself
+    keeps the demand it carries."""
+    data = two_bus(load=50., rating=50.5)
+    assert pn.solve_feasibility(data)['branch'][0, 5] == pytest.approx(50.5)
+    result = pn.solve_feasibility(data, load_stress=1.05)
+    assert result['branch'][0, 5] == pytest.approx(52.5, abs=1e-6)
+    assert result['bus'][1, 2] == 50.
+    assert result['gen'][0, 1] == pytest.approx(50., abs=1e-5)
+    pn.check_solution(result)
 
-    The reactive source stands in for B_i^sh, so a case the generators can
-    already support must come back with no shunt installed at all.
-    """
+
+def test_dc_stress_beyond_the_generation_names_the_setting():
+    data = two_bus(load=195.)
+    pn.solve_feasibility(data)   # the nominal case is servable
+    with pytest.raises(RuntimeError, match='DC_LOAD_STRESS'):
+        pn.solve_feasibility(data, load_stress=1.05)
+
+
+def test_dc_stress_cannot_lower_the_load():
+    with pytest.raises(ValueError, match='at least 1'):
+        pn.solve_feasibility(two_bus(), load_stress=.95)
+
+
+def test_ac_relaxation_installs_no_shunt_it_does_not_need():
+    """A case the generators can already support gets no shunt at all."""
     solved = pn.solve_feasibility(pn.solve_feasibility(two_bus(qload=60.)), ac=True)
     assert not (np.abs(solved['bus'][:, 5]) > 1e-6).any()
     assert solved['gen'][0, 2] == pytest.approx(65.68, abs=1.)
@@ -46,6 +69,68 @@ def test_ac_relaxation_installs_a_shunt_when_generation_cannot_cover_it():
     assert (np.abs(solved['bus'][:, 5]) > 1e-6).any()
     assert solved['gen'][0, 2] <= data['gen'][0, 3] + 1e-4
     pn.check_solution(solved, ac=True)
+
+
+def test_shunt_penalty_lands_on_its_own_source():
+    """PyPOWER sorts generators by bus but drops the reordered sparse cost matrix,
+    so without _keeping_sparse_reorder each source's l1 cost lands on another
+    generator. case30's generators are out of bus order: misplaced costs pay the
+    solver to use the sources and the objective goes far below the known 576.89."""
+    data = pn.solve_feasibility(case30())
+    pn._assign_bus_types(data)
+    n = len(data['bus'])
+    solved, reactive = pn._reactive_opf(data, np.full(n, 500.), np.full(n, 1e4))
+    assert solved['f'] == pytest.approx(576.89, abs=.05)
+    assert not (np.abs(reactive) > pn.POWER_TOL_MVA).any()
+
+
+def test_shunt_penalty_steps_down_when_the_full_weight_fails(monkeypatch, capsys):
+    real = pn._reactive_opf
+    monkeypatch.setattr(pn, '_reactive_opf', lambda data, allowance, weights:
+                        None if weights.max() >= ef.M_PENALTY else real(data, allowance, weights))
+    data = two_bus(qload=30.)
+    data['gen'][0, 3:5] = 0   # every MVAr must come from a shunt
+    result = ef.solve_ac_feasibility(ef.solve_dc_feasibility(data))
+    pn.check_solution(result, ac=True)
+    assert abs(result['bus'][:, 5]).sum() > 20.
+    assert 'solved at 1000 per p.u.' in capsys.readouterr().out
+
+
+def test_ac_raises_a_rating_only_as_a_reported_last_resort(tmp_path, capsys):
+    """Losses put the AC flow above a limit the DC correction left exactly full,
+    and no shunt can carry active power, so the rating is raised and reported."""
+    dc = ef.solve_dc_feasibility(two_bus(qload=0., rating=50.))
+    assert dc['branch'][0, 5] == 50.
+    ac = ef.solve_ac_feasibility(dc)
+    pn.check_solution(ac, ac=True)
+    assert 50. < ac['branch'][0, 5] < 51.
+    assert 'last resort' in capsys.readouterr().out
+    path = tmp_path / 'raised.csv'
+    assert ef.report_raised_ratings(dc, ac, path) == 1
+    assert pd.read_csv(path).increase_mva.iloc[0] == pytest.approx(ac['branch'][0, 5] - 50.)
+    assert ef.report_raised_ratings(dc, dc, path) == 0 and not path.exists()
+
+
+def test_the_last_resort_steps_the_penalty_down_once_limits_bind(monkeypatch):
+    """Kenya solves at the full weight with no limits but only at a lighter one
+    once the raised limits bind; the bisection must not give up at that point."""
+    real = pn._reactive_opf
+
+    def fussy(data, allowance, weights):
+        binding = (data['branch'][:, 5] < pn.UNLIMITED_MVA).any()
+        return None if binding and weights.max() >= ef.M_PENALTY else real(data, allowance, weights)
+
+    monkeypatch.setattr(pn, '_reactive_opf', fussy)
+    ac = ef.solve_ac_feasibility(ef.solve_dc_feasibility(two_bus(qload=0., rating=50.)))
+    pn.check_solution(ac, ac=True)
+    assert 50. < ac['branch'][0, 5] < 51.
+
+
+def test_ac_keeps_the_dc_limits_when_shunts_suffice():
+    """The AC step enforces the limits the DC correction left."""
+    dc = ef.solve_dc_feasibility(two_bus(qload=60.))
+    ac = ef.solve_ac_feasibility(dc)
+    np.testing.assert_array_equal(ac['branch'][:, 5:8], dc['branch'][:, 5:8])
 
 
 @pytest.mark.parametrize('category, expected', [

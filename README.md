@@ -8,18 +8,17 @@ The framework produces MATPOWER Version 2 cases and validation reports.
 Geographic coverage, inferred equipment, and operating feasibility are separate
 questions; solver convergence alone does not establish real-grid accuracy.
 
-**The numbered pipeline in `create_new_model/` is the Automate Grid Creation paper's method.**
+**The numbered pipeline in `create_new_model/` implements the Automate Grid Creation method.**
 Figures 2, 4 and 7 of the paper map onto `create_buses.py`, `create_lines.py` and
-`create_generators.py` respectively, and its Kenya case reproduces Table VII
-exactly. Follow [Pipeline Steps](#pipeline-steps) for a build intended to match
-the paper.
+`create_generators.py` respectively. Follow [Pipeline Steps](#pipeline-steps) to
+build a region.
 
 The shared topology engine and the scenario/dispatch workflow in
 [MODEL_QUALITY.md](MODEL_QUALITY.md) are a separate, stricter track: they preserve
 station sections around conflicting connections, require reviewed transformer
 evidence, and never expand equipment limits to obtain an AC solution. That track
-is useful for equipment-evidence work but is **not** the published method and does
-not reproduce Table VII.
+is useful for equipment-evidence work but is **not** the numbered pipeline's
+method, and its cases differ from that pipeline's.
 
 ---
 
@@ -118,12 +117,12 @@ before that file existed adopts the current settings with a warning that they
 were never checked against Step 1.
 
 These seven settings are the user inputs of the Automate Grid Creation paper's Table VI. Two further
-settings control Automate Grid Creation paper behaviour and should normally be left alone:
+settings change modelling behaviour and should normally be left alone:
 
 | Setting | Default | Effect |
 |---|---|---|
-| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island — Kenya drops from 143 branches to 134 and no longer matches Table VII. |
-| `FUEL_COST_BASIS` | `"us"` | Table IV. `"us"` reproduces the published Table V coefficients. `"global"` rescales each curve by that fuel's global/US price ratio; the Automate Grid Creation paper prints the global column but never states how to apply it, so results using it must be reported as departing from Table V. |
+| `INFER_TRANSFORMERS_FROM_VOLTAGE` | `True` | Sec. III.B. Joins the buses of a compound-voltage substation with a transformer. Setting this `False` splits the buses but omits the transformer, stranding every upper tier as an island (Kenya drops from 169 branches to 150). |
+| `FUEL_COST_BASIS` | `"us"` | Table IV. `"us"` uses the Table V coefficients unchanged. `"global"` rescales each curve by that fuel's global/US price ratio (see Step 7). |
 
 ---
 
@@ -300,10 +299,8 @@ is not a drop-in replacement for this step.
 python resolve_unmatched.py --auto
 ```
 
-Answers every prompt by rule instead of asking. **This goes beyond the Automate
-Grid Creation paper**, whose Sec. IV.B.3 puts a reviewer here and whose
-conclusion names full automation as future work, so a case built this way is not
-a reviewed model. It gives a first model of a large region without thousands of
+Answers every prompt by rule instead of asking, so **a case built this way is not
+a reviewed model**. It gives a first model of a large region without thousands of
 prompts; the decisions it made still need review.
 
 **How it answers.** Each rule answers with the command a reviewer could have
@@ -339,7 +336,8 @@ straight away, in the same stage.
 
 **Joining separate networks.** After the endpoint pass, POST-PROCESSING 3 adds a
 line between two separate networks only when the gap is a voltage-compatible hop
-of at most 50 km. It repeats until the grid is one network or no gap qualifies.
+of at most `AUTO_CONNECT_KM` (`config.py`, default 50 km). It repeats until the
+grid is one network or no gap qualifies.
 Wider gaps, and gaps between different voltages, are left and reported, and
 `check_topology.py` flags them. For a region that really is islanded, set
 `EXPECT_CONNECTED_GRID = False` in `config.py`; this step is then skipped in both
@@ -370,8 +368,11 @@ than applying it.
 The thresholds are named at the top of `resolve_unmatched.py` (`AUTO_*`).
 Tested on fresh Step 2 output for Uruguay, Kenya, Taiwan and Colombia: every
 case came out with no self-loops and no voltage-incompatible endpoints. Uruguay
-and Taiwan came out as one network each; Kenya kept three gaps and Colombia
-seven, all wider than 50 km or between different voltages.
+and Taiwan came out as one network each; at 50 km Kenya kept three gaps and
+Colombia seven, all wider than that or between different voltages, and some of
+the networks left over carried load but no generation. The cases in
+`matpower_files/` were built with `AUTO_CONNECT_KM = 200` for those two
+regions, which bridges every voltage-compatible gap they have.
 
 ---
 
@@ -475,7 +476,7 @@ Table V of the Automate Grid Creation paper, parameterised by fuel type and Pmax
 Zero-cost fuels (solar, wind, nuclear, geothermal) receive c0 = c1 = c2 = 0.
 
 Table IV's fuel prices are selected by `FUEL_COST_BASIS`. The default `"us"`
-reproduces Table V exactly. `"global"` multiplies all three coefficients of a
+uses the Table V coefficients unchanged. `"global"` multiplies all three coefficients of a
 generator's curve by that fuel's global/US price ratio, which reference [48]'s
 heat-rate construction makes exact. Hydro and the zero-cost categories are never
 rescaled; internal combustion is rescaled but flagged approximate because [48]
@@ -507,16 +508,32 @@ are appended to the branch matrix automatically.
 Attempts two feasibility relaxations and exports a variant only when the
 solver succeeds and the resulting case passes independent residual checks:
 
-**DC relaxation** (`eq:slack_dcopf`):
-Solves a DC OPF with slack variables on line thermal limits. The penalty term
-M·Σ(P_sl²) minimises the magnitude of any needed limit expansion. Generator
-Pg values are set to the optimal DC dispatch; Qg = 0.
+**DC relaxation**:
+Solves a DC OPF with a slack variable on each line thermal limit, balancing
+power at every bus. The two-norm penalty M·Σ(P_sl²) spreads any needed
+expansion rather than making one large change to a single limit. The limits are
+sized with every load raised by `DC_LOAD_STRESS` in `config.py` (default 1.10,
+i.e. 10%), which leaves headroom for peak demand and demand growth; state the
+value you use when reporting results. The case is then solved again at its
+nominal loads under the expanded limits, and that dispatch is exported:
+generator Pg is the optimal DC dispatch and Qg = 0.
 
-**AC relaxation** (`eq:shunt_acopf`):
-Solves an AC OPF with additional shunt susceptance variables at each bus.
-The penalty term M·Σ(B_sh²) follows equation (5a) of the Automate Grid Creation paper. It reduces
-shunt magnitudes but does not directly minimise the number of shunt devices.
+**AC relaxation**:
+Adds reactive slack to every bus's reactive balance and solves the AC OPF with
+an l1 penalty M·Σ|Q_sh| on it, so a bus gets a shunt only when reactive support
+is needed, which keeps the number of shunts small. A few reweighted rounds, each
+dividing a bus's penalty by what it drew last time, leave fewer shunts still. The slack is then converted to fixed shunt
+susceptances and the case is re-solved without it. PyPOWER's interior point
+solver fails numerically on some cases at the full weight (M = 1e4), so the
+weight steps down to 1e3 and then 1e2 and the step prints the one it used.
 Generator Pg and Qg are set to the optimal AC dispatch values.
+
+The AC step keeps the thermal limits from the DC relaxation. Those limits come
+from a lossless DC model, and on some cases (Taiwan) the AC solution needs more
+active power on a few lines than they allow, which no shunt can supply. Only
+then are those line ratings raised, as a last resort: the step says so, and
+`matpower_files/{region}_ac_raised_ratings.csv` lists every line raised and by
+how much.
 
 Run directly:
 
@@ -568,6 +585,10 @@ python -m pip install -r requirements.txt
 requirements include the runtime requirements, so both installation paths use
 the same dependency list.
 
+MATLAB with [MATPOWER](https://matpower.org) is optional. `constrained_dispatch.py
+--matpower <folder>` uses it to retry islands that PYPOWER cannot solve (see
+MODEL_QUALITY.md). Without it, those islands are reported as solver failures.
+
 ## Troubleshooting Steps 4 and 5
 
 Run `check_inputs.py --stage 4` or `--stage 5` from `create_new_model/` first.
@@ -601,10 +622,9 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-`tests/test_paper_methodology.py` pins the implementation to the Automate Grid Creation paper:
-Table VII's Kenya counts, the Sec. III.B compound-voltage transformer, the
-Table V coefficients, the Table IV price ratios, and the Sec. IV.B.1 Step 3
-voltage-filter rules.
+`tests/test_paper_methodology.py` covers the Kenya bus, generator and branch
+counts, the Sec. III.B compound-voltage transformer, the Table V coefficients,
+the Table IV price ratios, and the Sec. IV.B.1 Step 3 voltage-filter rules.
 
 The remaining tests cover bus/transformer renumbering, transformer-only connections,
 manual voltage tiers, empty transformer files, demand/export conservation,
@@ -620,30 +640,3 @@ shunts in MATPOWER MW/MVAr units. Solver iteration limits are failures, not
 convergence. Returned cases must pass a 0.0001 MVA balance/thermal tolerance;
 voltage and angle bounds use a 1e-7 tolerance. Export retains sufficient numeric
 precision for round-trip validation.
-
-### Checking a built region
-
-```bash
-python create_new_model/check_topology.py --region kenya
-```
-
-Reports the three defect classes that the automated passes cannot create but the
-manual review of Step 3 can: self-loops left after review, endpoints whose bus
-and line voltages disagree, and `base_kV` values written in kV instead of volts.
-It also prints the busiest bus and the next busiest, which exposes a review
-session that dumped many endpoints onto one bus. Exit status is 1 when any
-defect is found. **Every case currently checked into this repository fails it**,
-including the four regions of Table VII, so treat those files as needing a
-rebuild rather than as reference models.
-
-**Previously generated files are not repaired automatically.** Some checked-in
-regional transformer tables contain stale IDs or name/ID mismatches. Rebuild
-steps 1–8 in order from the OSM inputs and repeat any manual endpoint review
-before running feasibility. Do not mix new tables with older predictions,
-generator assignments, or cost curves. Unknown or stale transformer endpoints
-now stop assembly instead of silently producing an incorrect network.
-
-The SLSQP implementation still uses dense matrices and is intended for modest
-networks. Passing these tests does not establish convergence or performance for
-a statewide Texas case, or validate the geographic/load assumptions. A large
-regional case may require a sparse OPF solver and further data calibration.

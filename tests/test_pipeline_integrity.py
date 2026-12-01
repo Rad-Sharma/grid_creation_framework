@@ -247,3 +247,21 @@ def test_generator_without_capacity_is_written_out_of_service(tmp_path, monkeypa
     assert status.tolist() == [1., 0.], 'the uncapacitated plant must be offline'
     # The case still solves, which it would not with a degenerate online unit.
     ef.solve_ac_feasibility(ef.solve_dc_feasibility(case))
+
+
+def test_a_self_supplied_island_does_not_stop_the_dispatch():
+    """Each island balances on its own; only stranded or uncovered load stops a dispatch."""
+    from pipeline_integrity import (describe_dispatchability, describe_fragmentation,
+                                    dispatchability_report)
+    bus = np.zeros((4, 13))
+    bus[:, 0], bus[:, 1], bus[:, 2] = [1, 2, 3, 4], [3, 1, 3, 1], [0, 50, 0, 5]
+    branch = np.zeros((2, 13))
+    branch[:, :2], branch[:, 10] = [[1, 2], [3, 4]], 1
+    gen = np.zeros((2, 10))
+    gen[:, 0], gen[:, 7], gen[:, 8] = [1, 3], 1, [100, 10]
+    report = dispatchability_report(bus, branch, gen)
+    assert describe_dispatchability(report) is None
+    assert '2 electrical islands' in describe_fragmentation(report)
+    gen[1, 7] = 0   # the small island loses its only unit
+    advice = describe_dispatchability(dispatchability_report(bus, branch, gen))
+    assert 'no generation' in advice and '2 electrical islands' in advice

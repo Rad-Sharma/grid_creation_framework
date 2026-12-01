@@ -71,11 +71,11 @@ def test_mixed_unit_buses_flagged():
     assert mixed_voltage_units(buses).bus_i.tolist() == [1]
 
 
-def test_kenya_report_still_records_the_known_defects(tmp_path):
-    """The checked-in Kenya tables predate the Step 10 fix and must not pass."""
+def test_the_checked_in_kenya_tables_are_clean(tmp_path):
+    """The checked-in Kenya tables come from a rebuild after the Step 10 fix."""
     try:
         r = report('kenya')
     except FileNotFoundError:
         pytest.skip('Kenya working files not present in this checkout')
-    assert r['self_loops'] > 0
-    assert r['busiest_degree'] > 2 * r['next_degree']
+    assert r['self_loops'] == 0 and r['incompatible_endpoints'] == 0
+    assert r['busiest_degree'] <= 2 * r['next_degree']
